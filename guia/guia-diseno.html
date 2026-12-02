@@ -140,7 +140,7 @@
     <tr><th>Agente</th><th>Lee</th><th>Escribe</th><th>No ve</th></tr>
     <tr><td>investigador-referencias</td><td>brief, URL, <code>inspiracion/</code></td><td><code>referencias.md</code> + capturas</td><td>código, tus repos</td></tr>
     <tr><td>curador-moodboard</td><td>brief, referencias, tus selecciones</td><td><code>moodboard/</code></td><td>código, contexto</td></tr>
-    <tr><td>director-arte · direcciones</td><td>brief, moodboard elegido</td><td><code>direcciones/ronda-N/</code></td><td>código, conversación</td></tr>
+    <tr><td>director-arte · fichas y páginas</td><td>brief, moodboard, decisiones fijas</td><td><code>direcciones/ronda-N/</code></td><td>código, conversación</td></tr>
     <tr><td>sistema-diseno</td><td>brief, dirección elegida, <code>eleccion.md</code></td><td><code>tokens.css</code>, <code>DESIGN.md</code></td><td>otras direcciones</td></tr>
     <tr><td>director-arte · layout</td><td>brief, DESIGN.md, tokens</td><td><code>layouts/ronda-N/&lt;concepto&gt;/</code></td><td>los otros layouts</td></tr>
     <tr><td>constructor-web</td><td>CLAUDE.md, contexto técnico, DESIGN.md, tokens, layout elegido, el código</td><td>la web, en tu stack</td><td>direcciones, referencias</td></tr>
@@ -176,9 +176,10 @@
         <tr><td><code>design/inspiracion/</code></td><td>Tus imágenes (no se suben, igual que las capturas)</td></tr>
         <tr><td><code>design/referencias.md</code></td><td>Análisis de tus webs</td></tr>
         <tr><td><code>design/moodboard/</code></td><td>Rondas, selecciones y familias</td></tr>
-        <tr><td><code>design/moodboard.md</code></td><td>La estética elegida</td></tr>
+        <tr><td><code>design/moodboard.md</code></td><td>La estética</td></tr>
         <tr><td><code>design/direcciones/ronda-N/</code></td><td>Las 3 propuestas de cada ronda</td></tr>
-        <tr><td><code>design/eleccion.md</code></td><td>Tus decisiones, con tus palabras</td></tr>
+        <tr><td><code>design/decisiones.md</code></td><td>Lo fijo y el catálogo</td></tr>
+        <tr><td><code>design/eleccion.md</code></td><td>Tus elecciones, con tus palabras</td></tr>
         <tr><td><code>design/DESIGN.md</code></td><td>Reglas del sistema</td></tr>
         <tr><td><code>design/tokens.css</code></td><td>Variables CSS</td></tr>
         <tr><td><code>design/layouts/ronda-N/</code></td><td>Exploraciones de página</td></tr>
@@ -220,7 +221,7 @@
         <tr><td>El brief</td><td>Fases 3 a 8. La 2 solo si cambian las referencias</td></tr>
         <tr><td>Las referencias</td><td>Fases 3 a 8</td></tr>
         <tr><td>El moodboard</td><td>Fases 4 a 8. Se añaden rondas, no se empieza de cero</td></tr>
-        <tr><td>La dirección de arte</td><td>Fases 5 a 8</td></tr>
+        <tr><td>La dirección de arte</td><td>Fases 5 a 8. Lo fijado se mantiene</td></tr>
         <tr><td>El sistema: un retoque</td><td>Nada: la web usa solo tokens y se actualiza sola. Una ronda de crítica</td></tr>
         <tr><td>El sistema: estructura</td><td>Fases 6 a 8 (fuentes, escala, rejilla)</td></tr>
         <tr><td>El layout</td><td>Las secciones afectadas y la crítica</td></tr>
@@ -297,34 +298,53 @@
   </div>
 </section>
 
-<!-- FASES 4-5 -->
+<!-- FASE 4 -->
 <section class="pagina">
   <div class="fase" style="margin-top:0">
-    <div class="fase-cab"><span class="n">04</span><h2>Dirección de arte</h2><span class="quien">director-arte · modo direcciones</span></div>
-    <p>Tres formas de llevar tu moodboard a una web: cambian el concepto, la composición, la jerarquía tipográfica y el movimiento, sin reinventar la estética que elegiste. Cada una es una página HTML con paleta, muestra tipográfica, un hero real y una pieza de contenido de ejemplo. Antes de entregarlas, el agente las captura y corrige lo que se vea roto.</p>
-    <div class="es"><div><b>Entra</b>brief + moodboard elegido</div><div><b>Sale</b><code>direcciones/ronda-N/</code>: <code>a.html</code>, <code>b.html</code>, <code>c.html</code> + capturas + <code>direcciones.md</code></div></div>
+    <div class="fase-cab"><span class="n">04</span><h2>Dirección de arte</h2><span class="quien tu">director-arte · dos etapas</span></div>
+    <p>Se pasa del moodboard a una línea de diseño, en dos etapas. Primero se explora con fichas de estilo; cuando tú sientes que ya hay cosas que no quieres tocar, las fijas, y a partir de ahí los prototipos son páginas completas que siguen esa línea. El salto lo decides tú, no un número de ronda.</p>
+    <svg width="174mm" height="30mm" viewBox="0 0 730 126" aria-hidden="true" style="margin:2mm 0 1mm">
+      <defs><marker id="f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c1b19"/></marker></defs>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#1c1b19">
+        <rect x="2" y="24" width="200" height="56" fill="#fffdf9" stroke="#1c1b19"/><text x="102" y="48" text-anchor="middle" font-weight="600">4a · Exploración</text><text x="102" y="66" text-anchor="middle" font-size="11" fill="#55524c">fichas: direcciones o variaciones</text>
+        <rect x="265" y="24" width="200" height="56" fill="#e8e0d3" stroke="#1c1b19"/><text x="365" y="48" text-anchor="middle" font-weight="600">Fijar la línea</text><text x="365" y="66" text-anchor="middle" font-size="11" fill="#55524c">cuando tú lo digas</text>
+        <rect x="528" y="24" width="200" height="56" fill="#fffdf9" stroke="#1c1b19"/><text x="628" y="48" text-anchor="middle" font-weight="600">4b · Páginas</text><text x="628" y="66" text-anchor="middle" font-size="11" fill="#55524c">páginas completas con tu línea</text>
+        <path d="M202 52 H263" stroke="#1c1b19" marker-end="url(#f4)"/><path d="M465 52 H526" stroke="#1c1b19" marker-end="url(#f4)"/>
+        <path d="M60 24 C60 0, 144 0, 144 22" fill="none" stroke="#c4421a" stroke-width="1.6" marker-end="url(#f4)"/>
+        <path d="M586 24 C586 0, 670 0, 670 22" fill="none" stroke="#c4421a" stroke-width="1.6" marker-end="url(#f4)"/>
+        <path d="M628 80 C628 102, 102 102, 102 82" fill="none" stroke="#55524c" stroke-dasharray="4 3" marker-end="url(#f4)"/>
+        <text x="365" y="122" text-anchor="middle" font-size="11" fill="#55524c">volver a explorar sin perder lo fijado</text>
+      </g>
+    </svg>
+    <ol>
+      <li><b>4a · Exploración.</b> Cada ronda son tres fichas: paleta, tipografía, un hero y una pieza de contenido. Eliges entre <b>direcciones nuevas</b> o <b>variaciones de una</b> que ya te convence («la A, variando la densidad»). Lo esencial del brief sale en todas.</li>
+      <li><b>Lo que aceptas se guarda.</b> En cualquier ronda puedes decir «estos colores no se tocan» o «guárdame estas tres animaciones». Va a <code>decisiones.md</code>: lo <b>fijo</b> no lo cambia ningún agente y el <b>catálogo</b> guarda opciones para comparar.</li>
+      <li><b>Fijar la línea.</b> Cuando lo decidas, el agente monta una página con todo lo fijado y el catálogo para probarlo. La revisas, la apruebas y pasas a la 4b.</li>
+      <li><b>4b · Páginas.</b> Tres páginas completas que aplican tu línea y solo varían en lo que sigue abierto. Las opciones del catálogo se prueban con un selector dentro de la página. Termina cuando eliges una página como referencia.</li>
+    </ol>
+    <div class="es"><div><b>Entra</b>brief (con su apartado Esencial) + moodboard + <code>decisiones.md</code></div><div><b>Sale</b><code>direcciones/ronda-N/</code>, <code>direcciones/linea/</code>, <code>decisiones.md</code> y tu elección en <code>eleccion.md</code></div></div>
     <div class="di"><b>Cómo hablarle</b>
-      <p>«Me quedo con la B, pero con la tipografía de la A.»</p>
-      <p>«Ninguna. Las tres son demasiado oscuras; quiero algo con papel y tinta.»</p>
+      <p>«Variaciones de la A. Fija los colores de la C y guarda en el catálogo las vueltas de moneda y de cascada.»</p>
+      <p>«Ya tengo una base: fijemos la línea.»</p>
     </div>
-    <div class="decides"><b>Decides tú:</b> una dirección, una mezcla u otra ronda. La sesión escribe tu decisión literal en <code>eleccion.md</code>.</div>
+    <div class="decides"><b>Decides tú:</b> qué se fija, cuándo pasar a páginas y qué página es la referencia. Lo fijo solo cambia si tú lo pides, y el cambio queda registrado.</div>
   </div>
+</section>
 
-  <div class="fase">
+<!-- FASES 5-6 -->
+<section class="pagina">
+  <div class="fase" style="margin-top:0">
     <div class="fase-cab"><span class="n">05</span><h2>Sistema de diseño</h2><span class="quien">sistema-diseno</span></div>
-    <p>La dirección elegida se convierte en un contrato: variables CSS para color, tipografía con <code>clamp()</code>, espacios y movimiento, y un <code>DESIGN.md</code> con el contraste de cada combinación de color, la escala tipográfica y una lista de reglas «Sí / No». Si algo no estaba definido, lo marca como «decisión del sistema» para que lo revises.</p>
-    <div class="es"><div><b>Entra</b>brief + dirección elegida + <code>eleccion.md</code></div><div><b>Sale</b><code>design/tokens.css</code> + <code>design/DESIGN.md</code></div></div>
+    <p>La línea y la página elegida se convierten en un contrato: variables CSS para color, tipografía con <code>clamp()</code>, espacios y movimiento, y un <code>DESIGN.md</code> con el contraste de cada combinación, la escala tipográfica y reglas «Sí / No». Lo fijo entra con su valor exacto. Si algo no estaba definido, lo marca como «decisión del sistema» para que lo revises.</p>
+    <div class="es"><div><b>Entra</b>brief + página elegida + <code>decisiones.md</code> + <code>eleccion.md</code></div><div><b>Sale</b><code>design/tokens.css</code> + <code>design/DESIGN.md</code></div></div>
     <div class="di"><b>Cómo hablarle</b>
       <p>«El acento está demasiado saturado; bájalo.»</p>
       <p>«Los títulos más grandes en escritorio.»</p>
     </div>
     <p class="ojo"><b>Por qué importa:</b> a partir de aquí ningún agente elige colores ni tamaños. Esto es lo que evita que el constructor vuelva a los valores por defecto.</p>
   </div>
-</section>
 
-<!-- FASES 6-7 -->
-<section class="pagina">
-  <div class="fase" style="margin-top:0">
+  <div class="fase">
     <div class="fase-cab"><span class="n">06</span><h2>Layouts</h2><span class="quien">2-4 director-arte en paralelo</span></div>
     <p>Con el sistema fijo, se exploran conceptos de página completos, con todas las secciones que pide el brief. Cada concepto lo hace un agente distinto, a la vez y sin saber de los demás. Así no convergen en lo mismo, que es lo que pasa cuando una sola IA propone varias opciones seguidas.</p>
     <div class="es"><div><b>Entra</b>brief + DESIGN.md + tokens + el nombre de un concepto</div><div><b>Sale</b><code>layouts/ronda-N/&lt;concepto&gt;/</code>: <code>index.html</code> + <code>notas.md</code> + capturas</div></div>
@@ -333,13 +353,16 @@
       <p>«Me quedo con flujos, pero la sección de contacto de editorial.»</p>
     </div>
     <div class="decides"><b>Decides tú:</b> un layout, o partes de varios. Va también a <code>eleccion.md</code>.</div>
-    <p class="ojo"><b>Consejo:</b> abre los HTML en el navegador además de mirar las capturas. El movimiento no se ve en una imagen.</p>
+    <p class="ojo"><b>Atajo:</b> si en la 4b ya salió la página que quieres, puede entrar como uno de los conceptos o puedes ir directo a construir. Abre los HTML en el navegador: el movimiento no se ve en una captura.</p>
   </div>
+</section>
 
-  <div class="fase">
+<!-- FASE 7 -->
+<section class="pagina">
+  <div class="fase" style="margin-top:0">
     <div class="fase-cab"><span class="n">07</span><h2>Construcción</h2><span class="quien">constructor-web</span></div>
     <p>El layout elegido pasa al stack de tu proyecto (el que diga tu <code>CLAUDE.md</code> o <code>contexto.md</code>), una sección por encargo. Todos los valores salen de <code>design/tokens.css</code> y el contenido de tus archivos de datos, nunca escrito a mano. Al acabar cada sección compila, pasa el lint, captura la web y compara las capturas con el layout. No rediseña: si algo no encaja, lo dice.</p>
-    <div class="es"><div><b>Entra</b>CLAUDE.md + contexto técnico + DESIGN.md + tokens + layout elegido + código</div><div><b>Sale</b>la sección construida, capturas y un commit por sección</div></div>
+    <div class="es"><div><b>Entra</b>CLAUDE.md + contexto técnico + DESIGN.md + tokens + <code>decisiones.md</code> + layout elegido + código</div><div><b>Sale</b>la sección construida, capturas y un commit por sección</div></div>
     <div class="di"><b>Cómo hablarle</b>
       <p>«Siguiente sección: proyectos.»</p>
       <p>«En móvil el hero se corta; arréglalo antes de seguir.»</p>

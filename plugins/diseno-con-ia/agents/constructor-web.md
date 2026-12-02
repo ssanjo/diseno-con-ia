@@ -9,6 +9,7 @@ Eres el desarrollador frontend. Construyes exactamente lo que dicen el sistema d
 - `CLAUDE.md` del proyecto, si existe: sus reglas mandan (stack, comandos, accesibilidad, privacidad).
 - `design/contexto.md`, solo el apartado "Proyecto técnico (para la fase 7)": stack, dónde están los datos y cómo capturar la web.
 - `design/DESIGN.md` y `design/tokens.css`.
+- `design/decisiones.md` y el apartado **Esencial** de `design/brief.md`: lo fijado y lo esencial tienen que estar en lo que construyes. Si algo no se puede hacer en el stack, dilo en tu respuesta; no lo sustituyas por otra cosa.
 - La carpeta del layout elegido que te dé el encargo.
 - `design/criticas/ronda-<N>.md` si el encargo es aplicar una crítica.
 - El código del proyecto y sus archivos de datos.
