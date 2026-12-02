@@ -1,18 +1,28 @@
-// node <plugin>/scripts/referencias.mjs <url> [url...]
-// Para cada web de referencia guarda en design/referencias/<dominio>/:
+// node <plugin>/scripts/referencias.mjs [--salida <carpeta>] [--rapido] <url> [url...]
+// Para cada web guarda en <carpeta>/<dominio>/ (por defecto design/referencias/):
 //   desktop.png y mobile.png (primera pantalla), desktop-scroll.png (tras hacer scroll)
 //   datos.json con tipografías, tamaños, colores, variables CSS y señales de movimiento.
+// --rapido: solo la primera pantalla de escritorio y sus datos (para tandas grandes del moodboard).
+// Si ya existe datos.json de una web, no la vuelve a capturar.
 // Solo lee la página: no hace clic, no rellena nada, no inicia sesión.
-import { mkdir, writeFile } from 'node:fs/promises'
+import { access, mkdir, writeFile } from 'node:fs/promises'
 import { cargarChromium } from './cargar-playwright.mjs'
 
-const chromium = await cargarChromium()
-
-const urls = process.argv.slice(2)
+const args = process.argv.slice(2)
+let salida = 'design/referencias'
+let rapido = false
+const urls = []
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--salida') salida = args[++i]
+  else if (args[i] === '--rapido') rapido = true
+  else urls.push(args[i])
+}
 if (urls.length === 0) {
-  console.error('Uso: node scripts/referencias.mjs <url> [url...]')
+  console.error('Uso: node referencias.mjs [--salida <carpeta>] [--rapido] <url> [url...]')
   process.exit(1)
 }
+
+const chromium = await cargarChromium()
 
 const viewports = [
   { name: 'desktop', width: 1440, height: 900 },
@@ -109,18 +119,23 @@ const browser = await chromium.launch()
 
 try {
   for (const url of urls) {
-    const dir = `design/referencias/${slug(url)}`
+    const dir = `${salida}/${slug(url)}`
+    const yaCapturada = await access(`${dir}/datos.json`).then(() => true, () => false)
+    if (yaCapturada) {
+      console.log(`= ${dir} (ya capturada)`)
+      continue
+    }
     await mkdir(dir, { recursive: true })
     const datos = { url, fecha: new Date().toISOString().slice(0, 10), vistas: {} }
 
-    for (const { name, width, height } of viewports) {
+    for (const { name, width, height } of rapido ? viewports.slice(0, 1) : viewports) {
       const page = await browser.newPage({ viewport: { width, height } })
       try {
         await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {})
         await page.waitForTimeout(2500) // deja terminar las animaciones de entrada
         await page.screenshot({ path: `${dir}/${name}.png` })
         datos.vistas[name] = await page.evaluate(analizar)
-        if (name === 'desktop') {
+        if (name === 'desktop' && !rapido) {
           await page.mouse.wheel(0, height * 1.5)
           await page.waitForTimeout(1500)
           await page.screenshot({ path: `${dir}/${name}-scroll.png` })

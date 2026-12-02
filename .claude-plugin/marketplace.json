@@ -10,7 +10,7 @@
     {
       "name": "diseno-con-ia",
       "source": "./plugins/diseno-con-ia",
-      "description": "Siete fases de diseño (brief, referencias, dirección de arte, sistema, layouts, construcción y crítica), cada una con un agente que solo ve lo suyo."
+      "description": "Ocho fases de diseño (brief, referencias, moodboard, dirección de arte, sistema, layouts, construcción y crítica), cada una con un agente que solo ve lo suyo."
     }
   ]
 }

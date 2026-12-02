@@ -15,7 +15,7 @@ No leas nada más del proyecto: ni el código, ni `design/contexto.md`, ni otros
 
 ## Pasos
 1. Lee `design/brief.md`.
-2. Ejecuta `node <ruta del script del encargo> <url> <url> ...` con todas las URL. Guarda en `design/referencias/<dominio>/` las capturas `desktop.png`, `desktop-scroll.png`, `mobile.png` y `datos.json`.
+2. Ejecuta `node <ruta del script del encargo> <url> <url> ...` con todas las URL. Guarda en `design/referencias/<dominio>/` las capturas `desktop.png`, `desktop-scroll.png`, `mobile.png` y `datos.json`. Si una web ya estaba capturada, el script la salta; si el encargo pide recapturarla, borra antes su carpeta.
 3. Para cada referencia, mira las tres capturas con Read y lee `datos.json`. Los datos son medidos: úsalos para tipografías, tamaños y colores en vez de adivinar. Si una web falló o la captura salió vacía, dilo.
 4. Mira las imágenes de `design/inspiracion/` si las hay.
 5. Escribe `design/referencias.md` con este formato:

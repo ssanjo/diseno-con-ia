@@ -1,24 +1,27 @@
 # diseno-con-ia
 
-Plugin de Claude Code para diseñar una web en siete fases, con **un agente distinto en cada una** que solo ve lo que necesita. El objetivo es que el resultado no parezca hecho por IA: sin Inter por defecto, sin degradados violeta, sin tres tarjetas en fila.
+Plugin de Claude Code para diseñar una web en ocho fases, con **un agente distinto en cada una** que solo ve lo que necesita. El objetivo es que el resultado no parezca hecho por IA: sin Inter por defecto, sin degradados violeta, sin tres tarjetas en fila.
 
 Una IA que lo hace todo en la misma conversación arrastra cada decisión a la siguiente: el moodboard se parece al código que ya escribió y la crítica perdona lo que ella misma hizo. Aquí cada fase empieza en blanco, los archivos son la única memoria compartida y tú decides en los puntos clave.
 
 📄 **[Guía completa en PDF](guia/guia-diseno.pdf)**: cada fase, qué ve cada agente y cómo hablarle.
 
-## Las siete fases
+## Las ocho fases
 
 | # | Fase | Quién | Qué sale | Decides tú |
 |---|---|---|---|---|
 | 1 | Brief | Tú y la sesión principal | `design/brief.md` | Apruebas el brief |
 | 2 | Referencias | `investigador-referencias` | Capturas y datos medidos de las webs que te gustan | |
-| 3 | Dirección de arte | `director-arte` | 3 propuestas en HTML, muy distintas entre sí | Eliges una |
-| 4 | Sistema | `sistema-diseno` | `tokens.css` y `DESIGN.md` con contraste AA comprobado | |
-| 5 | Layouts | 2-4 `director-arte` en paralelo | Una página completa por concepto | Eliges una |
-| 6 | Construcción | `constructor-web` | La web en tu stack, sección a sección | |
-| 7 | Crítica | `critico-diseno` | Crítica de las capturas, sin ver código ni conversación | Qué cambios aplicar |
+| 3 | Moodboard | `curador-moodboard`, por rondas | Hojas de contactos con webs nuevas y 2-3 familias estéticas | Marcas lo que te gusta y eliges una familia |
+| 4 | Dirección de arte | `director-arte` | 3 propuestas en HTML dentro de tu moodboard | Eliges una |
+| 5 | Sistema | `sistema-diseno` | `tokens.css` y `DESIGN.md` con contraste AA comprobado | |
+| 6 | Layouts | 2-4 `director-arte` en paralelo | Una página completa por concepto | Eliges una |
+| 7 | Construcción | `constructor-web` | La web en tu stack, sección a sección | |
+| 8 | Crítica | `critico-diseno` | Crítica de las capturas, sin ver código ni conversación | Qué cambios aplicar |
 
-Las fases 6 y 7 se repiten hasta que la web te convence. Puedes volver a cualquier fase anterior: cada ronda de propuestas se guarda en su carpeta y la skill te avisa de qué queda desfasado.
+El moodboard es un bucle: el curador busca webs nuevas a partir de tus referencias, tú marcas «me gusta» o «fuera» en una hoja de contactos y la siguiente ronda se afina con eso. Cuando tienes suficiente, agrupa lo elegido en familias coherentes y eliges tu estética.
+
+Las fases 7 y 8 se repiten hasta que la web te convence. Puedes volver a cualquier fase anterior: cada ronda de propuestas se guarda en su carpeta y la skill te avisa de qué queda desfasado.
 
 ## Instalación
 
@@ -54,8 +57,8 @@ diseno-con-ia/
 ├── plugins/diseno-con-ia/
 │   ├── .claude-plugin/plugin.json    nombre y versión
 │   ├── skills/diseno/SKILL.md        el proceso: fases, encargos y vuelta atrás
-│   ├── agents/                       los cinco agentes
-│   ├── scripts/                      capturas y medición de referencias
+│   ├── agents/                       los seis agentes
+│   ├── scripts/                      capturas, medición de referencias y hoja de contactos
 │   └── plantillas/contexto.md
 ├── guia/                             guía en HTML y PDF
 └── scripts/guia-pdf.mjs              regenera el PDF (npm run guia)

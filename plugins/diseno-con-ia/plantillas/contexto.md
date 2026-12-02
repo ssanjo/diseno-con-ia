@@ -15,7 +15,7 @@ Este archivo es lo único que la fase 1 (brief) sabe de ti y de tu proyecto. Nin
 <!-- Rutas relativas a la raíz del proyecto. Déjalo vacío si prefieres contarlo todo en la entrevista. -->
 - 
 
-## Proyecto técnico (para la fase 6)
+## Proyecto técnico (para la fase 7)
 - Stack: <!-- Ej.: React + Vite + TypeScript, CSS Modules. Si hay CLAUDE.md, se leen sus reglas. -->
 - Dónde están los datos del contenido: <!-- Ej.: src/data/perfil.json -->
 - Cómo capturar la web: <!-- Ej.: npm run shot → screenshots/desktop.png y screenshots/mobile.png -->
