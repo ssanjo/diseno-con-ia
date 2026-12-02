@@ -1,0 +1,13 @@
+{
+  "name": "diseno-con-ia",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Herramientas para mantener el repo del plugin (generar la guía en PDF). El plugin no necesita esto para funcionar.",
+  "type": "module",
+  "scripts": {
+    "guia": "node scripts/guia-pdf.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

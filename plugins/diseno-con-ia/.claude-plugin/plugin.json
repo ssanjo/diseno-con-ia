@@ -1,0 +1,10 @@
+{
+  "name": "diseno-con-ia",
+  "version": "0.1.0",
+  "description": "Proceso de diseño web en siete fases con agentes aislados: cada IA ve solo lo que necesita para que el resultado no parezca hecho por IA.",
+  "author": {
+    "name": "Samuel San José Faulín"
+  },
+  "license": "MIT",
+  "keywords": ["diseño", "frontend", "portfolio", "agentes", "design-system"]
+}

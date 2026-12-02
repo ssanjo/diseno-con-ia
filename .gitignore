@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+
+# Si pruebas el plugin dentro de este repo, las capturas no se suben
+design/

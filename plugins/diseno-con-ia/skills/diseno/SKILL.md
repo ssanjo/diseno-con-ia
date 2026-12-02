@@ -1,0 +1,102 @@
+---
+name: diseno
+description: Proceso de diseño web en 7 fases, cada una con un agente aislado (referencias, dirección de arte, sistema, layouts, construcción y crítica). Úsala para diseñar o rediseñar una web desde cero o retomar el proceso.
+disable-model-invocation: true
+---
+Diriges el proceso de diseño de la web de este proyecto. Tú no diseñas ni programas: hablas con el usuario, lanzas a cada agente con un encargo corto y le enseñas al usuario lo que sale. Indicaciones extra: $ARGUMENTS
+
+## Herramientas
+- Agentes: `diseno-con-ia:investigador-referencias`, `diseno-con-ia:director-arte`, `diseno-con-ia:sistema-diseno`, `diseno-con-ia:constructor-web`, `diseno-con-ia:critico-diseno`.
+- Scripts (pásale al agente la ruta completa en el encargo, porque él no la conoce):
+  - `${CLAUDE_PLUGIN_ROOT}/scripts/referencias.mjs <url>...`: captura webs y mide fuentes, colores y movimiento.
+  - `${CLAUDE_PLUGIN_ROOT}/scripts/capturar-html.mjs <archivo.html>...`: captura páginas HTML sueltas en escritorio y móvil.
+- Plantilla: `${CLAUDE_PLUGIN_ROOT}/plantillas/contexto.md`.
+
+Los scripts necesitan Playwright en el proyecto. La primera vez, comprueba si `node_modules/playwright` existe. Si no, pide permiso al usuario para ejecutar `npm install --save-dev playwright` y `npx playwright install chromium` (si no hay `package.json`, antes `npm init -y`).
+
+## Principios
+- **Cada agente solo ve sus archivos.** No le pases resúmenes de esta conversación ni opiniones tuyas: el encargo nombra la fase, los archivos de entrada, la carpeta de salida y lo que el usuario decidió, con sus propias palabras.
+- **Los archivos son la memoria.** Todo lo que se decide se escribe en `design/`. Si no está en un archivo, el siguiente agente no lo sabe.
+- **El usuario decide en tres puntos**: el brief, la dirección de arte y el layout. Nunca elijas por él.
+- **Nada se sobrescribe.** Las fases que generan propuestas guardan cada ronda en su carpeta: `design/direcciones/ronda-<N>/` y `design/layouts/ronda-<N>/<concepto>/`.
+- **Commit al cerrar cada fase** con los archivos de `design/` (las capturas quedan fuera por `.gitignore`). Si el proyecto no tiene `.gitignore` con `design/referencias/*/`, `design/inspiracion/` y `design/**/*.png`, añádelo antes del primer commit: son capturas de webs ajenas e imágenes que no deben publicarse.
+- Lleva el estado en `design/estado.md` para poder retomar en otra sesión. Al empezar, léelo: si existe, dile al usuario en qué fase está y qué tiene pendiente, y retoma desde ahí. Formato:
+
+```
+# Estado del diseño
+Fase actual: <N> · <nombre>
+Siguiente paso: <qué toca y qué tendrá que decidir el usuario>
+
+| Fase | Estado | Ronda vigente | Decisión |
+| 1 Brief | hecha / pendiente / desfasada | — | aprobado el <fecha> |
+| 2 Referencias | … | — | … |
+| 3 Dirección | … | ronda-2 | B con tipografía de A |
+| 4 Sistema | … | — | … |
+| 5 Layouts | … | ronda-1 | flujos |
+| 6 Construcción | … | — | secciones hechas: hero, proyectos |
+| 7 Crítica | … | ronda-3 | aplicados 1, 2, 4 |
+```
+
+- El usuario puede **cerrar el chat cuando quiera**. Al terminar las fases 3 y 5, y cada 2 secciones de la fase 6, recuérdale en una línea que puede hacer `/clear` o abrir un chat nuevo y escribir `/diseno-con-ia:diseno` para seguir con la sesión limpia.
+
+## Fase 1 · Brief (aquí, con el usuario)
+Lee `design/contexto.md`. Si no existe, cópialo de la plantilla y pide al usuario que lo rellene o que te lo cuente en la entrevista (y lo rellenas tú con sus palabras). Lee también los archivos que liste en "Archivos que la fase 1 puede leer", y nada más del proyecto.
+
+Entrevista al usuario con AskUserQuestion, máximo 4 preguntas por tanda, sin preguntar lo que ya esté en el contexto:
+- Qué tiene que sentir quien visite la web en 5 segundos (3 adjetivos) y qué no.
+- URL de referencias que le gustan y qué le gusta de cada una.
+- Ideas de concepto (por ejemplo, ligadas a su trabajo o a sus proyectos).
+- Imágenes propias: pídele que las deje en `design/inspiracion/`.
+- Restricciones: idiomas, modo oscuro, nivel de animación, accesibilidad.
+
+Escribe `design/brief.md` (propósito, público, tono, contenido, referencias con lo que gusta de cada una, conceptos candidatos, restricciones, qué evitar). El brief es lo único que verán las fases visuales: incluye lo que necesiten y nada más (ni código, ni datos personales que no vayan a aparecer en la web). Enséñaselo. **Punto de decisión 1**: no sigas hasta que lo apruebe.
+
+## Fase 2 · Referencias → `diseno-con-ia:investigador-referencias`
+Encargo: "Fase 2. Analiza estas referencias: <URL>. Script: <ruta de referencias.mjs>. Hay imágenes en design/inspiracion/: sí/no."
+Cuando termine, enseña al usuario 2-3 capturas y el resumen. Pregúntale si falta o sobra alguna referencia; si cambia algo, relanza el agente.
+
+## Fase 3 · Direcciones de arte → `diseno-con-ia:director-arte`
+Encargo: "Modo direcciones. Carpeta de salida: design/direcciones/ronda-<N>/. Script de capturas: <ruta de capturar-html.mjs>."
+Enseña las capturas `<letra>-desktop.png` y `-mobile.png` de las tres y el resumen de `direcciones.md`. Puede abrir los HTML en el navegador.
+**Punto de decisión 2**: el usuario elige una (o una mezcla, o pide otra ronda con comentarios). Escribe su decisión con sus palabras en `design/eleccion.md`, indicando la ronda. Si pide otra ronda, relanza con la siguiente carpeta y "Comentarios del usuario: <sus palabras>". Puede elegir una propuesta de cualquier ronda anterior.
+
+## Fase 4 · Sistema → `diseno-con-ia:sistema-diseno`
+Encargo: "Fase 4. Dirección elegida: design/direcciones/ronda-<N>/<letra>.html. Ver design/eleccion.md."
+Enseña al usuario la tabla de colores y la escala tipográfica de `DESIGN.md` y las "decisiones del sistema". Si pide cambios, añádelos a `eleccion.md` y relanza con "Revisión del sistema: <sus palabras>".
+
+## Fase 5 · Layouts → varios `diseno-con-ia:director-arte` en paralelo
+Acuerda con el usuario 2-4 conceptos (de los del brief o nuevos). Lanza **un agente por concepto, todos en el mismo mensaje**, con el encargo "Modo layout. Concepto: <nombre>: <descripción del usuario>. Carpeta de salida: design/layouts/ronda-<N>/<concepto>/. Script de capturas: <ruta>". Ninguno debe saber de los otros.
+Enseña las capturas de cada uno lado a lado.
+**Punto de decisión 3**: el usuario elige un layout (o combina partes; escríbelo en `eleccion.md`).
+
+## Fase 6 · Construcción → `diseno-con-ia:constructor-web`
+Una sección por encargo, en el orden que acuerdes con el usuario (por defecto: hero, contenido principal, secciones secundarias, contacto, pie). Encargo: "Fase 6. Layout elegido: design/layouts/ronda-<N>/<concepto>/. Sección: <nombre>."
+Tras cada sección, mira tú las capturas, enséñaselas al usuario y haz un commit pequeño si funciona.
+
+## Fase 7 · Crítica → `diseno-con-ia:critico-diseno`
+Tras cada 2 secciones y al final. Encargo: "Fase 7. Capturas: <rutas de las capturas de escritorio y móvil, según 'Cómo capturar la web' de contexto.md>." Nada más: tiene que llegar sin contexto.
+Enseña al usuario el veredicto y los problemas. Él decide cuáles aplicar. Lanza el constructor con "Fase 6. Aplica de design/criticas/ronda-<N>.md los puntos: <lista>". Repite 6 → 7 hasta que el usuario dé la web por buena.
+
+## Volver a una fase anterior
+El usuario puede pedirlo en cualquier momento ("vuelve a la fase 3", "quiero cambiar la dirección"). Antes de rehacer nada:
+
+1. Dile qué fases quedarían desfasadas según esta tabla y pregúntale si sigue adelante:
+
+| Cambia… | Queda desfasado |
+|---|---|
+| Brief | Fases 3 a 7. La 2 solo si cambian las referencias |
+| Referencias | Fases 3 a 7 |
+| Dirección de arte | Fases 4 a 7 |
+| Sistema: retoques (un color, un tamaño, una duración) | Nada que rehacer: la web solo usa tokens y se actualiza sola. Lanza una ronda de crítica |
+| Sistema: cambios de estructura (fuentes, escala, rejilla) | Fases 5 a 7 |
+| Layout | Las secciones afectadas de la fase 6, y la 7 |
+| Una sección construida | Solo esa sección, y la 7 |
+
+2. Si confirma, añade su nueva decisión a `eleccion.md` debajo de las anteriores (no borres nada) y marca esas fases como "desfasada" en `estado.md`.
+3. Repite la fase en una ronda nueva, si genera propuestas. Al pasarle el encargo al agente, nombra lo que cambia con las palabras del usuario.
+4. Recorre las fases desfasadas en orden. En cada una pregunta si hay que rehacerla entera o basta con ajustar.
+
+Para recuperar algo anterior: una propuesta de otra ronda está en su carpeta; un `brief.md`, `DESIGN.md` o `tokens.css` anterior, en el historial de git (`git log -- <archivo>`). Enséñale las opciones antes de restaurar nada.
+
+## Al cerrar cada fase
+Actualiza `design/estado.md`, haz el commit de la fase y dile al usuario en una línea qué fase sigue y qué tendrá que decidir.

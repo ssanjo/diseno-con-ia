@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía del proceso de diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #f6f3ee;
+    --tinta: #1c1b19;
+    --tinta-suave: #55524c;
+    --linea: #d9d3c8;
+    --acento: #c4421a;
+    --acento-suave: #f3ddd3;
+    --decision: var(--tinta);
+    --decision-suave: #e8e0d3;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 10.2pt/1.55 var(--sans); }
+  h1, h2, h3 { font-weight: 400; margin: 0; }
+  h1 { font-family: var(--serif); font-size: 46pt; line-height: 1; letter-spacing: -0.01em; }
+  h2 { font-family: var(--serif); font-size: 26pt; line-height: 1.05; margin-bottom: 4mm; }
+  h3 { font: 600 10.5pt/1.3 var(--sans); margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  code { font: 500 8.8pt var(--mono); background: #ebe5db; padding: 0.3mm 1.2mm; border-radius: 1mm; }
+  em { font-family: var(--serif); font-size: 1.12em; }
+  .pagina { break-after: page; height: 297mm; padding: 18mm 18mm 16mm; overflow: hidden; }
+  .pagina:last-child { break-after: auto; }
+
+  /* Portada */
+  .portada { display: grid; grid-template-rows: auto 1fr auto; }
+  .portada .etiqueta { font: 500 8.5pt var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--acento); }
+  .portada h1 { margin-top: 30mm; font-size: 64pt; }
+  .portada h1 em { color: var(--acento); font-size: 1em; }
+  .portada .entradilla { max-width: 120mm; font-size: 12pt; color: var(--tinta-suave); margin-top: 8mm; }
+  .portada .pie { display: flex; justify-content: space-between; border-top: 0.3mm solid var(--tinta); padding-top: 3mm; font: 8.5pt var(--mono); color: var(--tinta-suave); }
+  .red { margin-top: 14mm; }
+
+  .num { font: 500 8.5pt var(--mono); color: var(--acento); letter-spacing: 0.08em; text-transform: uppercase; display: block; margin-bottom: 2mm; }
+  .lead { font-size: 11.5pt; max-width: 150mm; }
+
+  /* Flujo */
+  .flujo { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; margin: 6mm 0 3mm; }
+  .paso { border: 0.3mm solid var(--tinta); padding: 2.5mm; min-height: 32mm; background: #fffdf9; }
+  .paso b { font: 500 7.5pt var(--mono); color: var(--acento); display: block; }
+  .paso span { font: 600 8.6pt/1.25 var(--sans); display: block; margin: 1mm 0; }
+  .paso small { font-size: 7.3pt; line-height: 1.3; color: var(--tinta-suave); display: block; }
+  .paso.tu { background: var(--decision-suave); border-color: var(--decision); }
+  .marcas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; font: 7.3pt var(--mono); color: var(--decision); }
+  .marcas div { text-align: center; }
+
+  /* Tablas */
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.8pt; }
+  th { text-align: left; font: 600 8pt var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--tinta-suave); border-bottom: 0.4mm solid var(--tinta); padding: 1.5mm 2mm; }
+  td { border-bottom: 0.2mm solid var(--linea); padding: 1.8mm 2mm; vertical-align: top; }
+  td:first-child { white-space: nowrap; }
+
+  /* Fases */
+  .fase { break-inside: avoid; border-top: 0.4mm solid var(--tinta); padding-top: 4mm; margin-top: 6mm; }
+  .fase-cab { display: grid; grid-template-columns: 22mm 1fr auto; align-items: baseline; gap: 3mm; }
+  .fase-cab .n { font-family: var(--serif); font-size: 34pt; line-height: 1; color: var(--acento); }
+  .fase-cab h2 { margin: 0; font-size: 22pt; }
+  .quien { font: 500 8pt var(--mono); border: 0.3mm solid var(--tinta); padding: 0.8mm 2mm; white-space: nowrap; }
+  .quien.tu { border-color: var(--decision); color: var(--decision); }
+  .es { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 3mm; }
+  .es div { font-size: 9pt; }
+  .es b { font: 600 7.8pt var(--sans); text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-suave); display: block; margin-bottom: 1mm; }
+  .di { background: #fffdf9; border-left: 1mm solid var(--acento); padding: 2.5mm 3.5mm; margin: 3mm 0; }
+  .di b { font: 600 7.8pt var(--sans); text-transform: uppercase; letter-spacing: 0.05em; color: var(--acento); display: block; margin-bottom: 1mm; }
+  .di p { font-family: var(--serif); font-size: 12pt; line-height: 1.35; margin: 0 0 1.5mm; }
+  .decides { background: var(--decision-suave); border-left: 1mm solid var(--decision); padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 9.2pt; }
+  .decides b { color: var(--decision); }
+  .ojo { font-size: 9pt; color: var(--tinta-suave); }
+  .ojo b { color: var(--tinta); }
+
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .caja { border: 0.3mm solid var(--tinta); padding: 4mm; background: #fffdf9; break-inside: avoid; }
+  pre { font: 8.6pt/1.5 var(--mono); background: #ebe5db; padding: 3mm; margin: 2mm 0 3mm; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="pagina portada">
+  <div class="etiqueta">diseno-con-ia · Plugin de Claude Code</div>
+  <div>
+    <h1>Diseñar con<br><em>siete cabezas</em><br>que no se hablan</h1>
+    <p class="entradilla">Guía del plugin <code>diseno-con-ia</code>: qué hace cada fase, qué agente la lleva, qué archivos se pasan entre ellas y cómo hablar con cada una para que tu web no parezca hecha por IA.</p>
+    <svg class="red" width="170mm" height="40mm" viewBox="0 0 680 160" aria-hidden="true">
+      <g stroke="#1c1b19" stroke-width="1.2" fill="none">
+        <path d="M20 120 L110 60 L200 110 L290 40 L380 95 L470 50 L560 120 L660 70"/>
+        <path d="M110 60 L200 20 L290 40"/><path d="M200 110 L290 140 L380 95"/><path d="M470 50 L560 20 L660 70"/>
+      </g>
+      <g fill="#f6f3ee" stroke="#1c1b19" stroke-width="1.2">
+        <circle cx="20" cy="120" r="6"/><circle cx="110" cy="60" r="6"/><circle cx="200" cy="20" r="6"/><circle cx="290" cy="140" r="6"/>
+        <circle cx="470" cy="50" r="6"/><circle cx="560" cy="20" r="6"/>
+      </g>
+      <g fill="#c4421a"><circle cx="200" cy="110" r="7"/><circle cx="290" cy="40" r="7"/><circle cx="380" cy="95" r="7"/><circle cx="560" cy="120" r="7"/><circle cx="660" cy="70" r="7"/></g>
+    </svg>
+  </div>
+  <div class="pie"><span>Samuel San José Faulín</span><span>Diciembre 2026</span></div>
+</section>
+
+<!-- IDEA -->
+<section class="pagina">
+  <span class="num">La idea</span>
+  <h2>Por qué un agente por fase</h2>
+  <p class="lead">Una IA que lo hace todo en la misma conversación arrastra cada decisión a la siguiente: el moodboard se parece al código que ya escribió y la crítica perdona lo que ella misma hizo. Separando las fases, cada agente empieza en blanco y solo ve lo que necesita.</p>
+
+  <div class="flujo">
+    <div class="paso tu"><b>01</b><span>Brief</span><small>Tú + sesión principal</small></div>
+    <div class="paso"><b>02</b><span>Referencias</span><small>investigador-referencias</small></div>
+    <div class="paso tu"><b>03</b><span>Dirección de arte</span><small>director-arte</small></div>
+    <div class="paso"><b>04</b><span>Sistema</span><small>sistema-diseno</small></div>
+    <div class="paso tu"><b>05</b><span>Layouts</span><small>2-4 director-arte en paralelo</small></div>
+    <div class="paso"><b>06</b><span>Construcción</span><small>constructor-web</small></div>
+    <div class="paso"><b>07</b><span>Crítica</span><small>critico-diseno · vuelve a 06</small></div>
+  </div>
+  <div class="marcas"><div>tú apruebas</div><div></div><div>tú eliges</div><div></div><div>tú eliges</div><div></div><div>tú decides qué aplicar</div></div>
+
+  <h3>Tres reglas que hacen que funcione</h3>
+  <ol>
+    <li><b>Los archivos son la única memoria compartida.</b> Lo que se decide se escribe en <code>design/</code>. Si no está en un archivo, el siguiente agente no lo sabe, y eso es intencionado.</li>
+    <li><b>Tú no hablas directamente con los agentes.</b> Hablas con la sesión principal, que ejecuta <code>/diseno-con-ia:diseno</code>. Ella escribe el encargo de cada agente con tus palabras, sin resumir la conversación ni añadir opiniones.</li>
+    <li><b>Decides en tres puntos y nadie decide por ti</b>: el brief, la dirección de arte y el layout. En la crítica eliges qué cambios aplicar.</li>
+  </ol>
+
+  <h3>Qué ve cada agente</h3>
+  <table>
+    <tr><th>Agente</th><th>Lee</th><th>Escribe</th><th>No ve</th></tr>
+    <tr><td>investigador-referencias</td><td>brief, URL, <code>inspiracion/</code></td><td><code>referencias.md</code> + capturas</td><td>código, tus repos</td></tr>
+    <tr><td>director-arte · direcciones</td><td>brief, referencias</td><td><code>direcciones/ronda-N/</code></td><td>código, conversación</td></tr>
+    <tr><td>sistema-diseno</td><td>brief, dirección elegida, <code>eleccion.md</code></td><td><code>tokens.css</code>, <code>DESIGN.md</code></td><td>otras direcciones</td></tr>
+    <tr><td>director-arte · layout</td><td>brief, DESIGN.md, tokens</td><td><code>layouts/ronda-N/&lt;concepto&gt;/</code></td><td>los otros layouts</td></tr>
+    <tr><td>constructor-web</td><td>CLAUDE.md, contexto técnico, DESIGN.md, tokens, layout elegido, el código</td><td>la web, en tu stack</td><td>direcciones, referencias</td></tr>
+    <tr><td>critico-diseno</td><td>capturas, brief, DESIGN.md</td><td><code>criticas/ronda-N.md</code></td><td>el código y todo lo demás</td></tr>
+  </table>
+  <p class="ojo"><b>El aislamiento tiene un precio:</b> la coherencia. Por eso <code>DESIGN.md</code> y <code>tokens.css</code> son un contrato que nadie se salta. Si un agente no tiene contexto suficiente, lo dice en vez de inventarlo.</p>
+</section>
+
+<!-- CÓMO USARLO -->
+<section class="pagina">
+  <span class="num">Uso</span>
+  <h2>Instalar, arrancar y retomar</h2>
+  <div class="dos">
+    <div>
+      <h3>Instalar en tu proyecto</h3>
+      <pre style="font-size:7.6pt; white-space:pre">/plugin marketplace add ssanjo/diseno-con-ia
+/plugin install diseno-con-ia@diseno-con-ia</pre>
+      <p>Los scripts de captura usan Playwright del propio proyecto. Si no lo tienes, la skill te pide permiso para instalarlo la primera vez.</p>
+      <h3>Empezar</h3>
+      <pre>/diseno-con-ia:diseno</pre>
+      <p>Si no existe <code>design/contexto.md</code>, te lo crea desde una plantilla: quién eres, para qué es la web, qué archivos puede leer el brief y cómo se captura tu web. Después empieza por el brief.</p>
+      <h3>Retomar otro día</h3>
+      <p>Abre una sesión nueva y vuelve a escribir el comando. Lee <code>design/estado.md</code> y te dice en qué fase estabas.</p>
+      <h3>¿Un chat por fase?</h3>
+      <p>No hace falta. Los agentes empiezan siempre de cero; lo único que se llena es la sesión que habla contigo. Conviene hacer <code>/clear</code> o abrir un chat nuevo tras elegir la dirección, tras elegir el layout y cada pocas secciones. La skill te lo recuerda.</p>
+    </div>
+    <div>
+      <h3>Mapa de archivos</h3>
+      <table>
+        <tr><th>Ruta</th><th>Qué es</th></tr>
+        <tr><td><code>design/contexto.md</code></td><td>Tú y tu proyecto (solo lo lee el brief)</td></tr>
+        <tr><td><code>design/brief.md</code></td><td>Lo que quieres y lo que no</td></tr>
+        <tr><td><code>design/inspiracion/</code></td><td>Tus imágenes (no se suben)</td></tr>
+        <tr><td><code>design/referencias.md</code></td><td>Análisis de las webs</td></tr>
+        <tr><td><code>design/referencias/*/</code></td><td>Capturas y datos (no se suben)</td></tr>
+        <tr><td><code>design/direcciones/ronda-N/</code></td><td>Las 3 propuestas de cada ronda</td></tr>
+        <tr><td><code>design/eleccion.md</code></td><td>Tus decisiones, con tus palabras</td></tr>
+        <tr><td><code>design/DESIGN.md</code></td><td>Reglas del sistema</td></tr>
+        <tr><td><code>design/tokens.css</code></td><td>Variables CSS</td></tr>
+        <tr><td><code>design/layouts/ronda-N/</code></td><td>Exploraciones de página</td></tr>
+        <tr><td><code>design/criticas/</code></td><td>Una crítica por ronda</td></tr>
+        <tr><td><code>design/estado.md</code></td><td>Por dónde vas</td></tr>
+      </table>
+      <h3>Herramientas del plugin</h3>
+      <p><code>referencias.mjs</code> captura webs y mide sus fuentes, colores y animaciones. <code>capturar-html.mjs</code> captura propuestas HTML en escritorio y móvil. Los lanzan los agentes; tú no tienes que tocarlos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MOVERSE ENTRE FASES -->
+<section class="pagina">
+  <span class="num">Uso</span>
+  <h2>Moverse entre fases</h2>
+  <p class="lead">Puedes avanzar, parar y volver atrás cuando quieras. Nada se pierde: cada ronda de propuestas va en su carpeta y cada fase cerrada queda en un commit.</p>
+
+  <div class="dos">
+    <div>
+      <h3>Avanzar</h3>
+      <p>Al cerrar una fase, la sesión te dice cuál sigue y qué tendrás que decidir. Contestas «sigue» o «pasa a la fase 4».</p>
+      <h3>Volver atrás</h3>
+      <pre>/diseno-con-ia:diseno vuelve a la fase 3</pre>
+      <p>O con tus palabras: «quiero cambiar la dirección de arte». Antes de rehacer nada, la sesión:</p>
+      <ol>
+        <li>Te dice qué fases quedarían desfasadas (tabla de la derecha) y te pregunta si sigues.</li>
+        <li>Añade tu nueva decisión a <code>eleccion.md</code> debajo de las anteriores. No borra nada.</li>
+        <li>Repite la fase en una ronda nueva: <code>ronda-2/</code>, <code>ronda-3/</code>…</li>
+        <li>Recorre las fases desfasadas y en cada una te pregunta si se rehace entera o basta con ajustar.</li>
+      </ol>
+      <h3>Recuperar algo anterior</h3>
+      <p>Una propuesta de otra ronda sigue en su carpeta: puedes elegirla aunque sea vieja. Un <code>brief.md</code>, <code>DESIGN.md</code> o <code>tokens.css</code> anterior está en el historial de git; pide «enséñame el sistema de antes» y la sesión te muestra las versiones antes de restaurar.</p>
+    </div>
+    <div>
+      <h3>Qué queda desfasado</h3>
+      <table>
+        <tr><th>Si cambias…</th><th>Hay que rehacer</th></tr>
+        <tr><td>El brief</td><td>Fases 3 a 7. La 2 solo si cambian las referencias</td></tr>
+        <tr><td>Las referencias</td><td>Fases 3 a 7</td></tr>
+        <tr><td>La dirección de arte</td><td>Fases 4 a 7</td></tr>
+        <tr><td>El sistema: un retoque</td><td>Nada: la web usa solo tokens y se actualiza sola. Una ronda de crítica</td></tr>
+        <tr><td>El sistema: estructura</td><td>Fases 5 a 7 (fuentes, escala, rejilla)</td></tr>
+        <tr><td>El layout</td><td>Las secciones afectadas y la crítica</td></tr>
+        <tr><td>Una sección</td><td>Solo esa sección y la crítica</td></tr>
+      </table>
+      <p class="ojo"><b>Retoque o estructura:</b> cambiar un color, un tamaño o una duración es un retoque. Cambiar de fuente, de escala tipográfica o de rejilla es estructura, porque cambia cómo cabe todo.</p>
+      <h3>Dónde se ve todo</h3>
+      <p><code>design/estado.md</code> tiene una tabla con cada fase, su estado (hecha, pendiente o desfasada), la ronda vigente y tu decisión. Es lo primero que lee la skill al arrancar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FASES 1-3 -->
+<section class="pagina">
+  <span class="num">Las fases</span>
+
+  <div class="fase" style="margin-top:0">
+    <div class="fase-cab"><span class="n">01</span><h2>Brief</h2><span class="quien tu">tú + sesión principal</span></div>
+    <p>Se decide qué tiene que transmitir la web antes de pensar en cómo se ve. Es la fase que más influye en todo lo demás.</p>
+    <div class="es"><div><b>Entra</b><code>design/contexto.md</code>, los archivos que liste y tus respuestas</div><div><b>Sale</b><code>design/brief.md</code>, lo único que verán las fases visuales</div></div>
+    <div class="di"><b>Cómo hablarle · ejemplo de un portfolio</b>
+      <p>«Quiero que un reclutador piense: técnico, curioso, con criterio. No quiero que parezca una plantilla ni un portfolio de agencia.»</p>
+      <p>«De rauno.me me gusta que la interacción es sutil pero se nota; de itsjosie.com, que tiene humor.»</p>
+      <p>«Una idea: la red eléctrica que se apaga en cascada de mi proyecto de computación paralela.»</p>
+    </div>
+    <div class="decides"><b>Decides tú:</b> apruebas el brief. Si algo no te representa, corrígelo ahora: después cuesta más.</div>
+    <p class="ojo"><b>El contexto entra aquí y solo aquí:</b> tus proyectos y tu historia dan ideas de concepto propias, pero en las fases visuales empujarían hacia lo obvio. Por eso se destilan en el brief, que apruebas tú.</p>
+    <p class="ojo"><b>Consejo:</b> di qué te gusta de cada referencia en concreto: la tipografía, el ritmo, una animación. «Me gusta» a secas no le sirve a nadie.</p>
+  </div>
+
+  <div class="fase">
+    <div class="fase-cab"><span class="n">02</span><h2>Referencias</h2><span class="quien">investigador-referencias</span></div>
+    <p>Un agente visita cada web, hace capturas en escritorio, tras el scroll y en móvil, y mide lo que hay de verdad: fuentes cargadas, tamaños, colores, variables CSS, animaciones y uso de canvas. También mira las imágenes que hayas dejado en <code>design/inspiracion/</code>.</p>
+    <div class="es"><div><b>Entra</b>brief + URL + tus imágenes</div><div><b>Sale</b><code>referencias.md</code>: concepto, tipografía, color, layout, movimiento, qué tomar y qué no copiar</div></div>
+    <div class="di"><b>Cómo hablarle (a través de la sesión)</b>
+      <p>«Añade también esta referencia: …»</p>
+      <p>«Quita noth.in, al final no me convence.»</p>
+    </div>
+    <p class="ojo"><b>Ojo:</b> este agente describe, no opina. Si quieres que te dé su opinión, eso llega en la fase 3.</p>
+  </div>
+</section>
+
+<!-- FASES 3-4 -->
+<section class="pagina">
+  <div class="fase" style="margin-top:0">
+    <div class="fase-cab"><span class="n">03</span><h2>Dirección de arte</h2><span class="quien">director-arte · modo direcciones</span></div>
+    <p>Tres propuestas que cambian el concepto, la tipografía, el layout y el movimiento, no solo el color. Cada una es una página HTML con paleta, muestra tipográfica, un hero real y una pieza de contenido de ejemplo. Antes de entregarlas, el agente las captura y corrige lo que se vea roto.</p>
+    <div class="es"><div><b>Entra</b>brief + referencias</div><div><b>Sale</b><code>direcciones/ronda-N/</code>: <code>a.html</code>, <code>b.html</code>, <code>c.html</code> + capturas + <code>direcciones.md</code></div></div>
+    <div class="di"><b>Cómo hablarle</b>
+      <p>«Me quedo con la B, pero con la tipografía de la A.»</p>
+      <p>«Ninguna. Las tres son demasiado oscuras; quiero algo con papel y tinta.»</p>
+    </div>
+    <div class="decides"><b>Decides tú:</b> una dirección, una mezcla u otra ronda. La sesión escribe tu decisión literal en <code>eleccion.md</code>.</div>
+  </div>
+
+  <div class="fase">
+    <div class="fase-cab"><span class="n">04</span><h2>Sistema de diseño</h2><span class="quien">sistema-diseno</span></div>
+    <p>La dirección elegida se convierte en un contrato: variables CSS para color, tipografía con <code>clamp()</code>, espacios y movimiento, y un <code>DESIGN.md</code> con el contraste de cada combinación de color, la escala tipográfica y una lista de reglas «Sí / No». Si algo no estaba definido, lo marca como «decisión del sistema» para que lo revises.</p>
+    <div class="es"><div><b>Entra</b>brief + dirección elegida + <code>eleccion.md</code></div><div><b>Sale</b><code>design/tokens.css</code> + <code>design/DESIGN.md</code></div></div>
+    <div class="di"><b>Cómo hablarle</b>
+      <p>«El acento está demasiado saturado; bájalo.»</p>
+      <p>«Los títulos más grandes en escritorio.»</p>
+    </div>
+    <p class="ojo"><b>Por qué importa:</b> a partir de aquí ningún agente elige colores ni tamaños. Esto es lo que evita que el constructor vuelva a los valores por defecto.</p>
+  </div>
+</section>
+
+<!-- FASES 5-6 -->
+<section class="pagina">
+  <div class="fase" style="margin-top:0">
+    <div class="fase-cab"><span class="n">05</span><h2>Layouts</h2><span class="quien">2-4 director-arte en paralelo</span></div>
+    <p>Con el sistema fijo, se exploran conceptos de página completos, con todas las secciones que pide el brief. Cada concepto lo hace un agente distinto, a la vez y sin saber de los demás. Así no convergen en lo mismo, que es lo que pasa cuando una sola IA propone varias opciones seguidas.</p>
+    <div class="es"><div><b>Entra</b>brief + DESIGN.md + tokens + el nombre de un concepto</div><div><b>Sale</b><code>layouts/ronda-N/&lt;concepto&gt;/</code>: <code>index.html</code> + <code>notas.md</code> + capturas</div></div>
+    <div class="di"><b>Cómo hablarle</b>
+      <p>«Explora tres: red eléctrica, flujos entre proyectos y uno editorial tipo revista.»</p>
+      <p>«Me quedo con flujos, pero la sección de contacto de editorial.»</p>
+    </div>
+    <div class="decides"><b>Decides tú:</b> un layout, o partes de varios. Va también a <code>eleccion.md</code>.</div>
+    <p class="ojo"><b>Consejo:</b> abre los HTML en el navegador además de mirar las capturas. El movimiento no se ve en una imagen.</p>
+  </div>
+
+  <div class="fase">
+    <div class="fase-cab"><span class="n">06</span><h2>Construcción</h2><span class="quien">constructor-web</span></div>
+    <p>El layout elegido pasa al stack de tu proyecto (el que diga tu <code>CLAUDE.md</code> o <code>contexto.md</code>), una sección por encargo. Todos los valores salen de <code>design/tokens.css</code> y el contenido de tus archivos de datos, nunca escrito a mano. Al acabar cada sección compila, pasa el lint, captura la web y compara las capturas con el layout. No rediseña: si algo no encaja, lo dice.</p>
+    <div class="es"><div><b>Entra</b>CLAUDE.md + contexto técnico + DESIGN.md + tokens + layout elegido + código</div><div><b>Sale</b>la sección construida, capturas y un commit por sección</div></div>
+    <div class="di"><b>Cómo hablarle</b>
+      <p>«Siguiente sección: proyectos.»</p>
+      <p>«En móvil el hero se corta; arréglalo antes de seguir.»</p>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 7 -->
+<section class="pagina">
+  <div class="fase" style="margin-top:0">
+    <div class="fase-cab"><span class="n">07</span><h2>Crítica</h2><span class="quien">critico-diseno</span></div>
+    <p>Cada dos secciones, y al final, entra un agente que ve la web por primera vez. Solo tiene las capturas, el brief y <code>DESIGN.md</code>: no sabe cómo se hizo ni qué se habló, así que no perdona nada. Revisa la primera impresión, la fidelidad al sistema, las señales de diseño hecho por IA, la jerarquía, el móvil, la accesibilidad y si un visitante con prisa llega en un minuto a lo que busca.</p>
+    <div class="es"><div><b>Entra</b>capturas + brief + DESIGN.md</div><div><b>Sale</b><code>criticas/ronda-N.md</code>: veredicto, nota de 0 a 10 y hasta 10 cambios priorizados</div></div>
+    <div class="di"><b>Cómo hablarle</b>
+      <p>«Aplica los puntos 1, 2 y 4. El 3 no, me gusta así.»</p>
+      <p>«Otra ronda de crítica.»</p>
+    </div>
+    <div class="decides"><b>Decides tú:</b> qué críticas se aplican. El crítico puede equivocarse; juzga contra el brief, no contra tu gusto.</div>
+    <p class="ojo"><b>Para que siga siendo útil:</b> la sesión le manda solo «Fase 7.» y las rutas de las capturas, sin contexto. Si le explicas lo que intentabas hacer, deja de ver la web con ojos nuevos.</p>
+  </div>
+
+  <div class="fase">
+    <div class="fase-cab"><span class="n">+</span><h2>Para reforzarlo</h2><span class="quien">opcional</span></div>
+    <ul>
+      <li><b>impeccable</b> (<code>/plugin marketplace add pbakaus/impeccable</code>): sus comandos <code>critique</code> y <code>audit</code> completan la fase 7 con 62 reglas automáticas contra el diseño genérico.</li>
+      <li><b>web-design-guidelines</b> de Vercel (<code>npx skills add vercel-labs/agent-skills</code>): más de 100 reglas de accesibilidad y UX para la revisión final.</li>
+      <li>Lee el <code>SKILL.md</code> de cada una antes de instalarla: se ejecutan con tus permisos.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>
