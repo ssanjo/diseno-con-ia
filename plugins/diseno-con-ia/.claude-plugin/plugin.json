@@ -1,6 +1,6 @@
 {
   "name": "diseno-con-ia",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Proceso de diseño web en ocho fases con agentes aislados, moodboard incluido: cada IA ve solo lo que necesita para que el resultado no parezca hecho por IA.",
   "author": {
     "name": "Samuel San José Faulín"

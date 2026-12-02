@@ -63,8 +63,16 @@ Es un bucle de búsqueda y selección hasta que el usuario tenga una estética u
 1. **Ronda de búsqueda.** Encargo: "Modo ampliar. Ronda <N>. Scripts: <ruta de referencias.mjs> y <ruta de hoja-contactos.mjs>."
 2. **Selección.** Pide al usuario que abra `design/moodboard/ronda-<N>/candidatas.html` en el navegador, marque "me gusta" y "fuera" y pegue en el chat el texto de "Copiar selección". Añade su selección, tal cual, a `design/moodboard/seleccion.md` bajo el título "Ronda N".
 3. Pregúntale si quiere **otra ronda** (vuelve al paso 1 con N+1) o si ya tiene suficiente. Recomienda parar cuando tenga al menos 8-10 "me gusta" o cuando una ronda ya no aporte nada nuevo.
-4. **Familias.** Encargo: "Modo agrupar. Script: <ruta de hoja-contactos.mjs>." Pide al usuario que abra `design/moodboard/familias.html`.
-5. **Punto de decisión 2**: el usuario elige una familia (o una mezcla). Escribe `design/moodboard.md` con: la familia elegida, su frase, paleta, tipografías y palabras clave copiadas de `familias.json`, la lista de imágenes que la forman con sus rutas, y los matices que pida el usuario con sus palabras. Ese archivo es la estética unificada que verán las fases siguientes.
+4. **Familias.** Encargo: "Modo agrupar. Script: <ruta de hoja-contactos.mjs>." Pide al usuario que abra `design/moodboard/familias.html`. Comprueba con la respuesta del agente que el total de imágenes (familias + sin familia) cubre todos los "me gusta"; si falta alguno, relánzalo diciéndole cuáles.
+5. **Punto de decisión 2**: el usuario elige una familia (o una mezcla). Anota su elección con sus palabras en `seleccion.md`.
+6. **Afinar.** Encargo: "Modo afinar. Familia elegida: <letra o mezcla>. Comentarios del usuario: <sus palabras>. Script: <ruta de hoja-contactos.mjs>." Pide al usuario que abra `design/moodboard/afinar.html`, marque imprescindibles, quite lo que sobre, añada si quiere alguno de sus otros "me gusta" y pegue el texto de "Copiar selección". Añádelo a `seleccion.md`. Si le parece que todavía sobran o faltan, puede repetir este paso.
+7. Escribe `design/moodboard.md`, que es la estética unificada que verán las fases siguientes:
+   - la familia elegida, su frase, paleta, tipografías y palabras clave copiadas de `familias.json`, y los matices que pida el usuario con sus palabras;
+   - **Imprescindibles**: lista con id, nombre y ruta de cada una;
+   - **Resto del moodboard**: las de la familia que quedaron en "vale" y las añadidas;
+   - **Quitadas por el usuario**: solo como registro, para que nadie las recupere sin preguntar.
+
+**Regla del moodboard: ni tú ni ningún agente quitáis una imagen que el usuario marcó como "me gusta".** El recomendado de 8-12 es una guía que ve el usuario; si pasa de 12 o no llega a 8, díselo en una línea y respeta lo que decida.
 
 ## Fase 4 · Direcciones de arte → `diseno-con-ia:director-arte`
 Encargo: "Modo direcciones. Carpeta de salida: design/direcciones/ronda-<N>/. Script de capturas: <ruta de capturar-html.mjs>."
@@ -97,7 +105,7 @@ El usuario puede pedirlo en cualquier momento ("vuelve al moodboard", "quiero ca
 |---|---|
 | Brief | Fases 3 a 8. La 2 solo si cambian las referencias |
 | Referencias | Fases 3 a 8 |
-| Moodboard (otra ronda o cambio de familia) | Fases 4 a 8 |
+| Moodboard (otra ronda, cambio de familia o volver a afinar) | Fases 4 a 8 |
 | Dirección de arte | Fases 5 a 8 |
 | Sistema: retoques (un color, un tamaño, una duración) | Nada que rehacer: la web solo usa tokens y se actualiza sola. Lanza una ronda de crítica |
 | Sistema: cambios de estructura (fuentes, escala, rejilla) | Fases 6 a 8 |

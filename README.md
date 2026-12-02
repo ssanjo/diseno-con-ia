@@ -12,14 +12,14 @@ Una IA que lo hace todo en la misma conversación arrastra cada decisión a la s
 |---|---|---|---|---|
 | 1 | Brief | Tú y la sesión principal | `design/brief.md` | Apruebas el brief |
 | 2 | Referencias | `investigador-referencias` | Capturas y datos medidos de las webs que te gustan | |
-| 3 | Moodboard | `curador-moodboard`, por rondas | Hojas de contactos con webs nuevas y 2-3 familias estéticas | Marcas lo que te gusta y eliges una familia |
+| 3 | Moodboard | `curador-moodboard`, por rondas | Hojas de contactos con webs nuevas, 2-3 familias estéticas y el moodboard afinado | Marcas lo que te gusta, eliges familia y decides qué imágenes se quedan |
 | 4 | Dirección de arte | `director-arte` | 3 propuestas en HTML dentro de tu moodboard | Eliges una |
 | 5 | Sistema | `sistema-diseno` | `tokens.css` y `DESIGN.md` con contraste AA comprobado | |
 | 6 | Layouts | 2-4 `director-arte` en paralelo | Una página completa por concepto | Eliges una |
 | 7 | Construcción | `constructor-web` | La web en tu stack, sección a sección | |
 | 8 | Crítica | `critico-diseno` | Crítica de las capturas, sin ver código ni conversación | Qué cambios aplicar |
 
-El moodboard es un bucle: el curador busca webs nuevas a partir de tus referencias, tú marcas «me gusta» o «fuera» en una hoja de contactos y la siguiente ronda se afina con eso. Cuando tienes suficiente, agrupa lo elegido en familias coherentes y eliges tu estética.
+El moodboard es un bucle: el curador busca webs nuevas a partir de tus referencias, tú marcas «me gusta» o «fuera» en una hoja de contactos y la siguiente ronda se afina con eso. Cuando tienes suficiente, agrupa lo elegido en familias coherentes, eliges una y la afinas marcando imprescindibles y quitando lo que sobre. La IA nunca quita una imagen que marcaste: solo puede sugerirlo.
 
 Las fases 7 y 8 se repiten hasta que la web te convence. Puedes volver a cualquier fase anterior: cada ronda de propuestas se guarda en su carpeta y la skill te avisa de qué queda desfasado.
 

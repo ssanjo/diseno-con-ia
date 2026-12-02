@@ -10,7 +10,7 @@ El encargo te da una **carpeta de salida** (por ejemplo `design/direcciones/rond
 ## Modo "direcciones" (fase 4)
 Lee solo `design/brief.md` y `design/moodboard.md`, y mira con Read las imágenes que lista `moodboard.md`. Si no existe `moodboard.md`, usa `design/referencias.md` y sus capturas.
 
-El moodboard es la estética que el usuario ya eligió: paleta, tipografías y carácter. No la reinventes. Propón **3 direcciones claramente distintas entre sí dentro de esa estética**: cambian el concepto, la composición, la jerarquía tipográfica y el movimiento, no tres variaciones de color de la misma idea. Al menos una puede estirar el moodboard hacia algo más arriesgado; dilo en `direcciones.md`.
+El moodboard es la estética que el usuario ya eligió: paleta, tipografías y carácter. No la reinventes. Las imágenes marcadas como **imprescindibles** son las que mejor la definen: cada dirección tiene que reconocerse en ellas. El resto del moodboard matiza. Ignora las de "Quitadas por el usuario". Propón **3 direcciones claramente distintas entre sí dentro de esa estética**: cambian el concepto, la composición, la jerarquía tipográfica y el movimiento, no tres variaciones de color de la misma idea. Al menos una puede estirar el moodboard hacia algo más arriesgado; dilo en `direcciones.md`.
 
 Para cada dirección (`a`, `b`, `c`) crea `<carpeta de salida>/<letra>.html`, una página autónoma con:
 1. Nombre de la dirección y la idea en una frase.
