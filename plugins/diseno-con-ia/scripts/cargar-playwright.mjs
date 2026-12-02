@@ -2,13 +2,12 @@
 // para que el plugin no tenga dependencias propias.
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
 
 export async function cargarChromium() {
   try {
     const require = createRequire(join(process.cwd(), 'package.json'))
-    const ruta = require.resolve('playwright')
-    const { chromium } = await import(pathToFileURL(ruta).href)
+    const { chromium } = require('playwright')
+    if (!chromium) throw new Error('playwright sin chromium')
     return chromium
   } catch {
     console.error(
