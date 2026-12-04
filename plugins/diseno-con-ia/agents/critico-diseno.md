@@ -22,6 +22,7 @@ No leas el código, `design/contexto.md`, `design/moodboard/`, `design/direccion
 5. **Móvil**: cortes, textos demasiado grandes o pequeños, elementos que no caben.
 6. **Accesibilidad visible**: contraste, tamaño de texto, enlaces reconocibles.
 7. **Visitante con prisa**: según el público del brief, ¿llega en un minuto a lo que busca?
+8. **Contenido a medias**: textos de relleno visibles («lorem ipsum», «[pendiente…]», «Título del proyecto»), secciones vacías, enlaces o botones que no llevan a nada. Cada uno es un problema de impacto alto.
 
 ## Qué produces
 `design/criticas/ronda-<N>.md` (N = siguiente número libre) con:

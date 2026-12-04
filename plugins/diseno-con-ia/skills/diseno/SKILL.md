@@ -18,7 +18,8 @@ Los scripts necesitan Playwright en el proyecto. La primera vez, comprueba si `n
 ## Principios
 - **Cada agente solo ve sus archivos.** No le pases resúmenes de esta conversación ni opiniones tuyas: el encargo nombra la fase, los archivos de entrada, la carpeta de salida y lo que el usuario decidió, con sus propias palabras.
 - **Los archivos son la memoria.** Todo lo que se decide se escribe en `design/`. Si no está en un archivo, el siguiente agente no lo sabe.
-- **El usuario decide en cuatro puntos**: el brief, el moodboard, la dirección de arte y el layout. Nunca elijas por él.
+- **El usuario decide en cinco puntos**: el brief, el moodboard, la dirección de arte, el contenido y el layout. Nunca elijas por él.
+- **El contenido es real antes de los layouts.** Desde la fase 1, `design/contenido.md` lista qué tiene que aparecer en la web y en qué estado está cada pieza. Antes de la fase 6 se cierra en el punto de paso «contenido real». **Nunca inventes datos** (fechas, cifras, nombres, enlaces, títulos, logros): o salen de un archivo del proyecto, o los dice el usuario.
 - **Decisiones fijas en `design/decisiones.md`.** Cuando el usuario diga que algo ya no se toca ("estos colores se quedan", "guárdame estas fuentes"), apúntalo al momento, con sus palabras y el valor exacto (hex, nombre de fuente, ruta del prototipo de donde sale). Tiene dos apartados:
   - **Fijo**: se respeta siempre, en todas las fases. Ningún agente lo cambia; si uno cree que algo fijo da problemas, lo dice en su respuesta y no lo toca.
   - **Catálogo**: opciones que el usuario quiere conservar para comparar más adelante (por ejemplo, varias animaciones). No son obligatorias, pero no se pierden.
@@ -34,6 +35,7 @@ Siguiente paso: <qué toca y qué tendrá que decidir el usuario>
 
 | Fase | Estado | Ronda vigente | Decisión |
 | 1 Brief | hecha / pendiente / desfasada | — | aprobado el <fecha> |
+| Contenido | inventario / aprobado / desfasado | — | faltan: <piezas>, o aprobado el <fecha> |
 | 2 Referencias | … | — | … |
 | 3 Moodboard | … | ronda-3 | familia B |
 | 4 Dirección | 4a exploración / 4b páginas / hecha | ronda-2 | B con tipografía de A |
@@ -57,6 +59,20 @@ Entrevista al usuario con AskUserQuestion, máximo 4 preguntas por tanda, sin pr
 - **Lo esencial**: qué tiene que estar sí o sí para que la idea sea la suya (por ejemplo, "toda la web dibujada con ASCII"). Si no lo tiene claro aún, se puede añadir después.
 
 Escribe `design/brief.md` (propósito, público, tono, contenido, referencias con lo que gusta de cada una, conceptos candidatos, **Esencial**, restricciones, qué evitar). El brief es lo único que verán las fases visuales: incluye lo que necesiten y nada más (ni código, ni datos personales que no vayan a aparecer en la web). Enséñaselo. **Punto de decisión 1**: no sigas hasta que lo apruebe.
+
+Después escribe el **inventario de contenido** en `design/contenido.md`. No hace falta tener los textos todavía: sirve para que desde el principio se vea qué falta. Formato:
+
+```
+# Contenido
+Fuente de datos: <ruta y formato, según "Dónde están los datos del contenido" de contexto.md; "ninguna" si no hay>
+Reglas de los textos: <skill o guía de estilo del proyecto, si la hay>
+
+| Sección | Pieza | Cantidad | Longitud | Estado | Notas |
+|---|---|---|---|---|---|
+| Proyectos | título + descripción + tecnologías + enlace | 6 | descripción de 2-3 líneas | falta / borrador / lista | … |
+```
+
+Estado: **falta** (no hay nada), **borrador** (hay texto pero el usuario no lo ha aprobado) o **lista** (aprobado y en la fuente de datos). La lista de piezas sale del apartado "Contenido que tiene que aparecer" de `contexto.md` y del brief. Comprueba la fuente de datos para marcar el estado real. Dile al usuario en una línea qué falta y que se cierra antes de los layouts; puede ir rellenándolo cuando quiera.
 
 ## Fase 2 · Referencias → `diseno-con-ia:investigador-referencias`
 Encargo: "Fase 2. Analiza estas referencias: <URL>. Script: <ruta de referencias.mjs>. Hay imágenes en design/inspiracion/: sí/no."
@@ -98,7 +114,7 @@ Cuando el usuario diga que ya tiene cosas que quiere dejar ("ya tengo una base",
 3. **Punto de decisión 3**: el usuario aprueba la línea (o pide cambios y se repite el paso 2). Anota en `estado.md` que la fase 4 pasa a "4b páginas".
 
 ### 4b · Concreción (páginas)
-Cada ronda produce tres **páginas completas** que siguen la línea y solo varían en lo que sigue abierto. Encargo: "Modo páginas. Variar en: <lo que diga el usuario, o 'propón tú'>. Comentarios del usuario: <sus palabras>." Las opciones del catálogo se comparan con un selector dentro de cada página.
+Cada ronda produce tres **páginas completas** que siguen la línea y solo varían en lo que sigue abierto. Encargo: "Modo páginas. Variar en: <lo que diga el usuario, o 'propón tú'>. Comentarios del usuario: <sus palabras>. Contenido: design/contenido.md." Las opciones del catálogo se comparan con un selector dentro de cada página.
 El usuario puede seguir fijando cosas (apúntalas) o **volver a 4a** si algo no funciona en página; lo fijado no se pierde.
 La fase 4 termina cuando el usuario elige una página (o una mezcla) como referencia. Escribe su elección con sus palabras en `design/eleccion.md`, indicando ronda y archivo. Puede elegir una de cualquier ronda anterior.
 
@@ -106,11 +122,23 @@ La fase 4 termina cuando el usuario elige una página (o una mezcla) como refere
 Encargo: "Fase 5. Página elegida: design/direcciones/ronda-<N>/<letra>.html. Ver design/eleccion.md y design/decisiones.md."
 Enseña al usuario la tabla de colores y la escala tipográfica de `DESIGN.md` y las "decisiones del sistema". Si pide cambios, añádelos a `eleccion.md` y relanza con "Revisión del sistema: <sus palabras>".
 
+## Punto de paso · contenido real (antes de la fase 6)
+Los layouts se diseñan con el contenido de verdad: una descripción de cuatro líneas o seis proyectos cambian cómo cabe todo. Este paso se hace aquí, cuando la estética ya está decidida y antes de diseñar la página. Si el usuario quiere, puede adelantarlo en cualquier momento.
+
+1. **Comprueba.** Lee `design/contenido.md` y la fuente de datos que nombra. Actualiza el estado de cada pieza y enséñale al usuario la tabla: qué está lista, qué está en borrador y qué falta.
+2. **Ofrece ayuda, sin inventar.**
+   - Lo que se pueda redactar a partir de archivos del proyecto (los de "Archivos que la fase 1 puede leer" de `contexto.md`, o los que diga el usuario), redáctalo como **borrador**, siguiendo las reglas de los textos del proyecto. Cada dato tiene que salir de un archivo o del usuario; si no sabes de dónde sale, no lo pongas.
+   - Lo que solo sabe el usuario (fechas, enlaces, email, idiomas, experiencia, qué busca), pregúntaselo con AskUserQuestion, máximo 4 preguntas por tanda. Recuérdale qué es público si el repo lo es, y respeta las reglas de privacidad de su `CLAUDE.md`.
+3. **Enseña los borradores.** El usuario los aprueba, los corrige o los descarta. Escribe en la fuente de datos **solo lo aprobado**, respetando su formato y esquema, y valida el archivo (JSON bien formado, por ejemplo). Si no hay fuente de datos, guarda los textos aprobados en `contenido.md`, bajo "Textos".
+4. **Punto de decisión 4**: el usuario da el contenido por bueno. Lo que siga faltando se queda marcado como **falta** en `contenido.md`, con su longitud prevista: los agentes usarán un texto de relleno de esa longitud, marcado como pendiente, y nunca uno corto ni un «lorem ipsum».
+5. Marca "Contenido" como "aprobado" en `estado.md` y haz el commit (los archivos de `design/` y la fuente de datos).
+
 ## Fase 6 · Layouts → varios `diseno-con-ia:director-arte` en paralelo
+Antes de empezar, comprueba que "Contenido" está aprobado en `estado.md`. Si no, haz primero el punto de paso anterior.
 Si en la 4b ya salió una página que el usuario quiere tal cual, ofrécele usarla como uno de los conceptos o saltarse esta fase y construir a partir de ella.
-Acuerda con el usuario 2-4 conceptos (de los del brief o nuevos). Lanza **un agente por concepto, todos en el mismo mensaje**, con el encargo "Modo layout. Concepto: <nombre>: <descripción del usuario>. Carpeta de salida: design/layouts/ronda-<N>/<concepto>/. Script de capturas: <ruta>. Decisiones fijas: design/decisiones.md." Ninguno debe saber de los otros. Si el usuario pide variaciones de un layout ya hecho, lanza uno solo con "Variaciones de: <ruta del layout>. Variar en: <lo que diga>".
+Acuerda con el usuario 2-4 conceptos (de los del brief o nuevos). Lanza **un agente por concepto, todos en el mismo mensaje**, con el encargo "Modo layout. Concepto: <nombre>: <descripción del usuario>. Carpeta de salida: design/layouts/ronda-<N>/<concepto>/. Script de capturas: <ruta>. Decisiones fijas: design/decisiones.md. Contenido: design/contenido.md." Ninguno debe saber de los otros. Si el usuario pide variaciones de un layout ya hecho, lanza uno solo con "Variaciones de: <ruta del layout>. Variar en: <lo que diga>".
 Enseña las capturas de cada uno lado a lado.
-**Punto de decisión 4**: el usuario elige un layout (o combina partes; escríbelo en `eleccion.md`).
+**Punto de decisión 5**: el usuario elige un layout (o combina partes; escríbelo en `eleccion.md`).
 
 ## Fase 7 · Construcción → `diseno-con-ia:constructor-web`
 Una sección por encargo, en el orden que acuerdes con el usuario (por defecto: hero, contenido principal, secciones secundarias, contacto, pie). Encargo: "Fase 7. Layout elegido: design/layouts/ronda-<N>/<concepto>/. Sección: <nombre>."
@@ -134,6 +162,8 @@ El usuario puede pedirlo en cualquier momento ("vuelve al moodboard", "quiero ca
 | Una decisión fija | Fases 5 a 8, salvo que sea un retoque de color o tamaño (como un retoque del sistema) |
 | Sistema: retoques (un color, un tamaño, una duración) | Nada que rehacer: la web solo usa tokens y se actualiza sola. Lanza una ronda de crítica |
 | Sistema: cambios de estructura (fuentes, escala, rejilla) | Fases 6 a 8 |
+| Contenido: textos sueltos (una descripción, un enlace) | Nada que rehacer: la web lee los datos. Actualiza `contenido.md` |
+| Contenido: estructura (cuántas piezas, secciones nuevas o quitadas, textos mucho más largos o cortos) | Fase 6 si ya se hizo, las secciones afectadas de la 7, y la 8 |
 | Layout | Las secciones afectadas de la fase 7, y la 8 |
 | Una sección construida | Solo esa sección, y la 8 |
 
@@ -151,3 +181,7 @@ Si `design/estado.md` existe pero no hay `design/decisiones.md`, o la fase 4 no 
 1. Lee `eleccion.md` y `moodboard.md` y propón al usuario un `decisiones.md` inicial con lo que ya dijo que le gusta, con sus palabras. No lo escribas hasta que lo confirme.
 2. Si el brief no tiene apartado "Esencial", pregúntale qué es esencial y añádelo.
 3. Pregúntale si está en exploración (4a) o si ya quiere fijar la línea, y sigue desde ahí.
+
+Si no existe `design/contenido.md` (el diseño empezó antes de la versión 0.5.0):
+1. Escribe el inventario como en la fase 1, a partir de `contexto.md`, el brief y la fuente de datos, y añade la fila "Contenido" a `estado.md`.
+2. Si el proyecto ya va por la fase 5 o después, haz el punto de paso «contenido real» antes de seguir. Si la fase 6 o la 7 ya empezaron, dile al usuario qué partes se hicieron con texto de relleno, para revisarlas cuando el contenido esté.

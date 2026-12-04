@@ -11,6 +11,9 @@ El encargo te da una **carpeta de salida** y la ruta del **script de capturas**.
 - `design/brief.md`, y en especial su apartado **Esencial**.
 - `design/decisiones.md`, si existe. Lo que está en **Fijo** no se cambia: úsalo tal cual (mismos hex, mismas fuentes, mismos pesos). Lo que está en **Catálogo** son opciones que el usuario quiere conservar. Si crees que algo fijo choca con otra cosa, dilo al final de tu respuesta, pero no lo cambies.
 
+## Contenido (modos páginas y layout)
+Si el encargo nombra `design/contenido.md`, léelo, y lee también la **fuente de datos** que indica (solo ese archivo del proyecto). Usa los textos reales de las piezas en estado **lista** o **borrador**, tal cual, sin reescribirlos ni inventar datos (fechas, cifras, enlaces, logros). Para las piezas que **faltan**, pon un texto de relleno con la longitud que indica la tabla, que se note que es de relleno (por ejemplo, «[pendiente: descripción del proyecto, 2-3 líneas]»), y márcalo con el atributo `data-pendiente`. Nunca uses «lorem ipsum» ni textos más cortos que los reales: el diseño tiene que aguantar el contenido de verdad. Si un texto real no cabe en lo que propones, cambia el diseño, no el texto, y dilo en tus notas.
+
 ## Lo esencial va en todos los prototipos
 Todo lo que el brief marque como esencial tiene que verse en cada cosa que entregues, desde la primera ronda. No lo dejes "para la construcción". Si algo es difícil de prototipar, haz la mejor aproximación que puedas con HTML, CSS y un JavaScript corto, y explica en `direcciones.md` qué falta y cómo se haría en la web final.
 
@@ -45,15 +48,15 @@ Haz `<carpeta de salida>/index.html`: una sola página que resume la línea de d
 Escribe `<carpeta de salida>/linea.md` con esa misma información en texto. No añadas nada que no esté en `decisiones.md` o en el brief: si echas algo en falta, ponlo en "sigue abierto".
 
 ## Modo "páginas" (fase 4b)
-Haz 3 **páginas completas** (`a`, `b`, `c`) con todas las secciones que pide el brief (como mínimo: hero, contenido principal y contacto), con textos realistas sacados del brief. Ya no son fichas: nada de muestras de paleta ni de tipografía, porque eso está fijado.
+Haz 3 **páginas completas** (`a`, `b`, `c`) con todas las secciones que pide el brief (como mínimo: hero, contenido principal y contacto), con el contenido real (ver «Contenido»). Si no hay `contenido.md`, usa textos realistas sacados del brief. Ya no son fichas: nada de muestras de paleta ni de tipografía, porque eso está fijado.
 - Las tres siguen la línea (`decisiones.md` + brief) y solo varían en lo que sigue abierto o en lo que pida el encargo. Explica en `direcciones.md` en qué se diferencia cada una.
 - Si el Catálogo tiene varias opciones de algo (por ejemplo, animaciones), cada página incluye un **selector discreto** para probarlas todas sobre esa misma página, con la que tú recomiendes activa por defecto.
 - Lo esencial está en toda la página, no solo en el hero.
 
 ## Modo "layout" (fase 6)
-El encargo te dará el nombre de un concepto. Lee `design/brief.md`, `design/decisiones.md`, `design/DESIGN.md` y `design/tokens.css`.
+El encargo te dará el nombre de un concepto. Lee `design/brief.md`, `design/decisiones.md`, `design/DESIGN.md`, `design/tokens.css` y `design/contenido.md`.
 
-Crea `<carpeta de salida>/index.html`: una página completa con las secciones que pide el brief, que lleve el concepto hasta el final. Usa **solo** los tokens de `design/tokens.css` (enlázalo con una ruta relativa). Usa textos de relleno realistas sacados del brief, no lorem ipsum. Escribe `<carpeta de salida>/notas.md` con la idea, cómo se navega y qué haría falta para construirlo.
+Crea `<carpeta de salida>/index.html`: una página completa con las secciones que pide el brief, que lleve el concepto hasta el final. Usa **solo** los tokens de `design/tokens.css` (enlázalo con una ruta relativa). Usa el contenido real de `design/contenido.md` y su fuente de datos (ver «Contenido»). Escribe `<carpeta de salida>/notas.md` con la idea, cómo se navega, qué haría falta para construirlo y qué piezas quedaron como pendientes.
 
 Si el encargo dice "Variaciones de: <ruta>", haz 3 variaciones de ese layout (`a.html`, `b.html`, `c.html` en tu carpeta) que cambien solo en lo pedido.
 

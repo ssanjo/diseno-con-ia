@@ -15,6 +15,7 @@ Una IA que lo hace todo en la misma conversación arrastra cada decisión a la s
 | 3 | Moodboard | `curador-moodboard`, por rondas | Hojas de contactos con webs nuevas, 2-3 familias estéticas y el moodboard afinado | Marcas lo que te gusta, eliges familia y decides qué imágenes se quedan |
 | 4 | Dirección de arte | `director-arte`, en dos etapas | Fichas de estilo (direcciones o variaciones), la línea fijada y después páginas completas que la aplican | Qué se fija, cuándo pasar a páginas y qué página es la referencia |
 | 5 | Sistema | `sistema-diseno` | `tokens.css` y `DESIGN.md` con contraste AA comprobado | |
+| — | Contenido real | Tú y la sesión principal | Tu fuente de datos completa, con borradores que apruebas tú | Qué textos y datos se publican |
 | 6 | Layouts | 2-4 `director-arte` en paralelo | Una página completa por concepto | Eliges una |
 | 7 | Construcción | `constructor-web` | La web en tu stack, sección a sección | |
 | 8 | Crítica | `critico-diseno` | Crítica de las capturas, sin ver código ni conversación | Qué cambios aplicar |
@@ -22,6 +23,8 @@ Una IA que lo hace todo en la misma conversación arrastra cada decisión a la s
 El moodboard es un bucle: el curador busca webs nuevas a partir de tus referencias, tú marcas «me gusta» o «fuera» en una hoja de contactos y la siguiente ronda se afina con eso. Cuando tienes suficiente, agrupa lo elegido en familias coherentes, eliges una y la afinas marcando imprescindibles y quitando lo que sobre. La IA nunca quita una imagen que marcaste: solo puede sugerirlo.
 
 En la dirección de arte, lo que vas aceptando se guarda en `design/decisiones.md`: lo **fijo** no lo cambia ningún agente en ninguna fase y el **catálogo** conserva opciones para comparar. Cuando tú decides que ya hay una base, se fija la línea y los prototipos pasan de fichas de estilo a páginas completas.
+
+Antes de los layouts se cierra el **contenido real**. Desde el brief, `design/contenido.md` lista qué tiene que aparecer y qué falta; antes de la fase 6, la sesión redacta borradores a partir de tus archivos, te pregunta lo que solo sabes tú y solo guarda lo que apruebas. Los layouts se diseñan con tus textos de verdad, y nunca se inventa un dato.
 
 Las fases 7 y 8 se repiten hasta que la web te convence. Puedes volver a cualquier fase anterior: cada ronda de propuestas se guarda en su carpeta y la skill te avisa de qué queda desfasado.
 

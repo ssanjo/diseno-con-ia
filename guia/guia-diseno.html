@@ -132,7 +132,7 @@
   <ol>
     <li><b>Los archivos son la única memoria compartida.</b> Lo que se decide se escribe en <code>design/</code>. Si no está en un archivo, el siguiente agente no lo sabe, y eso es intencionado.</li>
     <li><b>Tú no hablas directamente con los agentes.</b> Hablas con la sesión principal, que ejecuta <code>/diseno-con-ia:diseno</code>. Ella escribe el encargo de cada agente con tus palabras, sin resumir la conversación ni añadir opiniones.</li>
-    <li><b>Decides en cuatro puntos y nadie decide por ti</b>: el brief, el moodboard, la dirección de arte y el layout. En la crítica eliges qué cambios aplicar.</li>
+    <li><b>Decides en cinco puntos y nadie decide por ti</b>: el brief, el moodboard, la dirección de arte, el contenido y el layout. En la crítica eliges qué cambios aplicar.</li>
   </ol>
 
   <h3>Qué ve cada agente</h3>
@@ -140,10 +140,10 @@
     <tr><th>Agente</th><th>Lee</th><th>Escribe</th><th>No ve</th></tr>
     <tr><td>investigador-referencias</td><td>brief, URL, <code>inspiracion/</code></td><td><code>referencias.md</code> + capturas</td><td>código, tus repos</td></tr>
     <tr><td>curador-moodboard</td><td>brief, referencias, tus selecciones</td><td><code>moodboard/</code></td><td>código, contexto</td></tr>
-    <tr><td>director-arte · fichas y páginas</td><td>brief, moodboard, decisiones fijas</td><td><code>direcciones/ronda-N/</code></td><td>código, conversación</td></tr>
+    <tr><td>director-arte · fichas y páginas</td><td>brief, moodboard, decisiones fijas, contenido (en páginas)</td><td><code>direcciones/ronda-N/</code></td><td>código, conversación</td></tr>
     <tr><td>sistema-diseno</td><td>brief, dirección elegida, <code>eleccion.md</code></td><td><code>tokens.css</code>, <code>DESIGN.md</code></td><td>otras direcciones</td></tr>
-    <tr><td>director-arte · layout</td><td>brief, DESIGN.md, tokens</td><td><code>layouts/ronda-N/&lt;concepto&gt;/</code></td><td>los otros layouts</td></tr>
-    <tr><td>constructor-web</td><td>CLAUDE.md, contexto técnico, DESIGN.md, tokens, layout elegido, el código</td><td>la web, en tu stack</td><td>direcciones, referencias</td></tr>
+    <tr><td>director-arte · layout</td><td>brief, DESIGN.md, tokens, contenido</td><td><code>layouts/ronda-N/&lt;concepto&gt;/</code></td><td>los otros layouts</td></tr>
+    <tr><td>constructor-web</td><td>CLAUDE.md, contexto técnico, DESIGN.md, tokens, contenido, layout elegido, el código</td><td>la web, en tu stack</td><td>direcciones, referencias</td></tr>
     <tr><td>critico-diseno</td><td>capturas, brief, DESIGN.md</td><td><code>criticas/ronda-N.md</code></td><td>el código y todo lo demás</td></tr>
   </table>
   <p class="ojo"><b>El aislamiento tiene un precio:</b> la coherencia. Por eso <code>DESIGN.md</code> y <code>tokens.css</code> son un contrato que nadie se salta. Si un agente no tiene contexto suficiente, lo dice en vez de inventarlo.</p>
@@ -166,6 +166,8 @@
       <p>Abre una sesión nueva y vuelve a escribir el comando. Lee <code>design/estado.md</code> y te dice en qué fase estabas.</p>
       <h3>¿Un chat por fase?</h3>
       <p>No hace falta. Los agentes empiezan siempre de cero; lo único que se llena es la sesión que habla contigo. Conviene hacer <code>/clear</code> o abrir un chat nuevo tras elegir el moodboard, la dirección y el layout, y cada pocas secciones. La skill te lo recuerda.</p>
+      <h3>Herramientas del plugin</h3>
+      <p><code>referencias.mjs</code> captura webs y mide sus fuentes, colores y animaciones. <code>hoja-contactos.mjs</code> monta la hoja de contactos y las familias del moodboard. <code>capturar-html.mjs</code> captura propuestas HTML. Los lanzan los agentes.</p>
     </div>
     <div>
       <h3>Mapa de archivos</h3>
@@ -173,6 +175,7 @@
         <tr><th>Ruta</th><th>Qué es</th></tr>
         <tr><td><code>design/contexto.md</code></td><td>Tú y tu proyecto (solo lo lee el brief)</td></tr>
         <tr><td><code>design/brief.md</code></td><td>Lo que quieres y lo que no</td></tr>
+        <tr><td><code>design/contenido.md</code></td><td>Qué contenido lleva la web y qué falta</td></tr>
         <tr><td><code>design/inspiracion/</code></td><td>Tus imágenes (no se suben, igual que las capturas)</td></tr>
         <tr><td><code>design/referencias.md</code></td><td>Análisis de tus webs</td></tr>
         <tr><td><code>design/moodboard/</code></td><td>Rondas, selecciones y familias</td></tr>
@@ -186,8 +189,6 @@
         <tr><td><code>design/criticas/</code></td><td>Una crítica por ronda</td></tr>
         <tr><td><code>design/estado.md</code></td><td>Por dónde vas</td></tr>
       </table>
-      <h3>Herramientas del plugin</h3>
-      <p><code>referencias.mjs</code> captura webs y mide sus fuentes, colores y animaciones. <code>hoja-contactos.mjs</code> monta la hoja de contactos y las familias del moodboard. <code>capturar-html.mjs</code> captura propuestas HTML. Los lanzan los agentes.</p>
     </div>
   </div>
 </section>
@@ -224,6 +225,8 @@
         <tr><td>La dirección de arte</td><td>Fases 5 a 8. Lo fijado se mantiene</td></tr>
         <tr><td>El sistema: un retoque</td><td>Nada: la web usa solo tokens y se actualiza sola. Una ronda de crítica</td></tr>
         <tr><td>El sistema: estructura</td><td>Fases 6 a 8 (fuentes, escala, rejilla)</td></tr>
+        <tr><td>El contenido: un texto</td><td>Nada: la web lee tus datos</td></tr>
+        <tr><td>El contenido: estructura</td><td>Layouts, secciones afectadas y crítica (más o menos piezas, textos mucho más largos)</td></tr>
         <tr><td>El layout</td><td>Las secciones afectadas y la crítica</td></tr>
         <tr><td>Una sección</td><td>Solo esa sección y la crítica</td></tr>
       </table>
@@ -241,7 +244,7 @@
   <div class="fase" style="margin-top:0">
     <div class="fase-cab"><span class="n">01</span><h2>Brief</h2><span class="quien tu">tú + sesión principal</span></div>
     <p>Se decide qué tiene que transmitir la web antes de pensar en cómo se ve. Es la fase que más influye en todo lo demás.</p>
-    <div class="es"><div><b>Entra</b><code>design/contexto.md</code>, los archivos que liste y tus respuestas</div><div><b>Sale</b><code>design/brief.md</code>, lo único que verán las fases visuales</div></div>
+    <div class="es"><div><b>Entra</b><code>design/contexto.md</code>, los archivos que liste y tus respuestas</div><div><b>Sale</b><code>design/brief.md</code>, lo único que verán las fases visuales, y el inventario de <code>design/contenido.md</code></div></div>
     <div class="di"><b>Cómo hablarle · ejemplo de un portfolio</b>
       <p>«Quiero que un reclutador piense: técnico, curioso, con criterio. No quiero que parezca una plantilla ni un portfolio de agencia.»</p>
       <p>«De rauno.me me gusta que la interacción es sutil pero se nota; de itsjosie.com, que tiene humor.»</p>
@@ -331,7 +334,7 @@
   </div>
 </section>
 
-<!-- FASES 5-6 -->
+<!-- FASE 5 + CONTENIDO -->
 <section class="pagina">
   <div class="fase" style="margin-top:0">
     <div class="fase-cab"><span class="n">05</span><h2>Sistema de diseño</h2><span class="quien">sistema-diseno</span></div>
@@ -345,9 +348,27 @@
   </div>
 
   <div class="fase">
+    <div class="fase-cab"><span class="n">↓</span><h2>Contenido real</h2><span class="quien tu">punto de paso · sesión principal</span></div>
+    <p>Antes de diseñar la página, el contenido tiene que ser el de verdad: seis proyectos o una descripción de cuatro líneas cambian cómo cabe todo. Desde la fase 1, <code>design/contenido.md</code> lista cada pieza (sección, cantidad, longitud) y su estado: <b>falta</b>, <b>borrador</b> o <b>lista</b>. Aquí se cierra.</p>
+    <ol>
+      <li>La sesión compara el inventario con tu fuente de datos (por ejemplo <code>src/data/perfil.json</code>) y te enseña qué falta.</li>
+      <li>Redacta borradores a partir de los archivos que permitiste leer y te pregunta lo que solo sabes tú: fechas, enlaces, email, idiomas. <b>Nunca inventa un dato.</b></li>
+      <li>Solo lo que apruebas entra en tu fuente de datos. Lo que siga faltando queda marcado: los layouts usan un relleno de la misma longitud, visible como pendiente, nunca un «lorem ipsum».</li>
+    </ol>
+    <div class="di"><b>Cómo hablarle</b>
+      <p>«Redacta los proyectos desde mis notas; las fechas te las doy yo.»</p>
+      <p>«El LinkedIn todavía no; déjalo pendiente.»</p>
+    </div>
+    <div class="decides"><b>Decides tú:</b> qué textos se aprueban y qué datos tuyos son públicos. Puedes adelantar este paso cuando quieras.</div>
+  </div>
+</section>
+
+<!-- FASES 6-7 -->
+<section class="pagina">
+  <div class="fase" style="margin-top:0">
     <div class="fase-cab"><span class="n">06</span><h2>Layouts</h2><span class="quien">2-4 director-arte en paralelo</span></div>
     <p>Con el sistema fijo, se exploran conceptos de página completos, con todas las secciones que pide el brief. Cada concepto lo hace un agente distinto, a la vez y sin saber de los demás. Así no convergen en lo mismo, que es lo que pasa cuando una sola IA propone varias opciones seguidas.</p>
-    <div class="es"><div><b>Entra</b>brief + DESIGN.md + tokens + el nombre de un concepto</div><div><b>Sale</b><code>layouts/ronda-N/&lt;concepto&gt;/</code>: <code>index.html</code> + <code>notas.md</code> + capturas</div></div>
+    <div class="es"><div><b>Entra</b>brief + DESIGN.md + tokens + <code>contenido.md</code> + el nombre de un concepto</div><div><b>Sale</b><code>layouts/ronda-N/&lt;concepto&gt;/</code>: <code>index.html</code> + <code>notas.md</code> + capturas</div></div>
     <div class="di"><b>Cómo hablarle</b>
       <p>«Explora tres: red eléctrica, flujos entre proyectos y uno editorial tipo revista.»</p>
       <p>«Me quedo con flujos, pero la sección de contacto de editorial.»</p>
@@ -355,14 +376,11 @@
     <div class="decides"><b>Decides tú:</b> un layout, o partes de varios. Va también a <code>eleccion.md</code>.</div>
     <p class="ojo"><b>Atajo:</b> si en la 4b ya salió la página que quieres, puede entrar como uno de los conceptos o puedes ir directo a construir. Abre los HTML en el navegador: el movimiento no se ve en una captura.</p>
   </div>
-</section>
 
-<!-- FASE 7 -->
-<section class="pagina">
-  <div class="fase" style="margin-top:0">
+  <div class="fase">
     <div class="fase-cab"><span class="n">07</span><h2>Construcción</h2><span class="quien">constructor-web</span></div>
     <p>El layout elegido pasa al stack de tu proyecto (el que diga tu <code>CLAUDE.md</code> o <code>contexto.md</code>), una sección por encargo. Todos los valores salen de <code>design/tokens.css</code> y el contenido de tus archivos de datos, nunca escrito a mano. Al acabar cada sección compila, pasa el lint, captura la web y compara las capturas con el layout. No rediseña: si algo no encaja, lo dice.</p>
-    <div class="es"><div><b>Entra</b>CLAUDE.md + contexto técnico + DESIGN.md + tokens + <code>decisiones.md</code> + layout elegido + código</div><div><b>Sale</b>la sección construida, capturas y un commit por sección</div></div>
+    <div class="es"><div><b>Entra</b>CLAUDE.md + contexto técnico + DESIGN.md + tokens + <code>decisiones.md</code> + <code>contenido.md</code> + layout elegido + código</div><div><b>Sale</b>la sección construida, capturas y un commit por sección</div></div>
     <div class="di"><b>Cómo hablarle</b>
       <p>«Siguiente sección: proyectos.»</p>
       <p>«En móvil el hero se corta; arréglalo antes de seguir.»</p>
